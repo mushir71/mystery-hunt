@@ -2592,6 +2592,44 @@ html.perf .install-duo{filter:none}
   .install-download>svg{width:40px;height:40px}
   .install-modal>.modal-btns .install-online{min-height:48px;font-size:16px}
 }
+
+/* ---------- difficulty, worn openly ---------- */
+/* every map node says what it is before you tap it */
+.node .ndiff{margin-top:4px;padding:2.5px 10px;border-radius:999px;
+  font-family:var(--font-display);font-weight:700;font-size:9.5px;letter-spacing:.13em;
+  color:#fff;background:var(--dc,#5b4a7a);border:1.5px solid rgba(255,255,255,.9);
+  box-shadow:0 4px 10px rgba(12,8,40,.45),inset 0 1.5px 0 rgba(255,255,255,.55);
+  white-space:nowrap}
+.node.locked .ndiff{opacity:.82}
+.diff{flex-wrap:wrap;row-gap:5px}
+.diff .dlab{padding:3px 13px;border-radius:999px;color:#fff!important;
+  font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:.1em;
+  border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 4px 0 rgba(90,50,0,.35),inset 0 2px 0 rgba(255,255,255,.55)}
+/* a decoy you already paid for stays ruled out, quietly */
+.hidden-obj.ruled-out{opacity:.38}
+/* the count is part of the hunt, so phones keep it too */
+@media(max-width:430px){.hunt-progress .hp-label{display:block}}
+/* nine to fourteen treasures still fit the tray in full: the
+   chips step down instead of the painting giving up its room */
+#findList.snug .chip{width:58px;min-height:64px}
+#findList.snug .chip svg{width:37px;height:37px}
+#findList.dense{gap:5px}
+#findList.dense .chip{width:52px;min-height:58px;border-radius:15px}
+#findList.dense .chip svg{width:33px;height:33px}
+#findList.dense .chip span{font-size:8.5px}
+#findList.dense .chip.word{min-width:0;min-height:40px;padding:6px 12px}
+#findList.dense .chip.word span{font-size:12.5px}
+#findList.snug .chip.word{min-height:44px;padding:7px 14px}
+@media(max-width:460px){
+  #findList.snug .chip{width:50px;min-height:56px}
+  #findList.snug .chip svg{width:31px;height:31px}
+  #findList.snug .chip span{font-size:8.5px}
+  #findList.dense .chip{width:45px;min-height:52px}
+  #findList.dense .chip svg{width:29px;height:29px}
+  #findList.dense .chip span{font-size:7.8px;line-height:1}
+  .node .ndiff{font-size:9px;padding:2px 8px}
+}
 </style>
 </head>
 <body>
@@ -3462,6 +3500,61 @@ var OBJECTS = [
  {id:'glass', name:'Magnifier', art:'<circle cx="42" cy="42" r="32" fill="#b8ecff" opacity=".94"/><circle cx="42" cy="42" r="32" fill="none" stroke="#c46a00" stroke-width="10"/><circle cx="42" cy="42" r="32" fill="none" stroke="#ffd23f" stroke-width="5"/><path d="M66 66l24 24" stroke="#5b3507" stroke-width="16" stroke-linecap="round"/><path d="M66 66l24 24" stroke="#a86e1e" stroke-width="9" stroke-linecap="round"/><path d="M24 34c3-8 10-14 18-15" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M42 30l3.5 8.5L54 40l-6.5 6 2 9-7.5-4.8L34.5 55l2-9L30 40l8.5-1.5z" fill="#ffd23f" stroke="#d97a00" stroke-width="2.5"/>'},
  {id:'apple', name:'Golden Apple', art:'<path d="M50 30c-6-8-18-10-27-4C10 34 8 52 15 68c6 15 16 27 25 27 4 0 6-2 10-2s6 2 10 2c9 0 19-12 25-27 7-16 5-34-8-42-9-6-21-4-27 4z" fill="#ffb52e" stroke="#c46a00" stroke-width="4.5"/><path d="M50 30c0-10 4-17 12-22" fill="none" stroke="#7a4b12" stroke-width="6" stroke-linecap="round"/><path d="M56 16C58 4 70-2 84 2c0 14-9 24-24 22-3 0-5-3-4-8z" fill="#2fd07a" stroke="#149a4e" stroke-width="4"/><path d="M58 18c7-6 14-10 22-12" fill="none" stroke="#149a4e" stroke-width="3.5"/><ellipse cx="30" cy="50" rx="8" ry="15" fill="#ffe066" transform="rotate(14 30 50)"/><g fill="#fff3b0"><path d="M68 44l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><circle cx="62" cy="72" r="3.4"/></g>'}
 ];
+/* The wider treasure library. Sixty-two kinds in all, each one
+   tagged with the places it belongs, so a kitchen leans toward
+   teapots and a sunken cove toward crabs — and the level planner
+   below never has to lean on the same handful twice. */
+OBJECTS.push(
+ {id:'teddy', name:'Teddy Bear', t:'home toy', art:'<circle cx="26" cy="20" r="14" fill="#b07a45" stroke="#7a4b22" stroke-width="4"/><circle cx="74" cy="20" r="14" fill="#b07a45" stroke="#7a4b22" stroke-width="4"/><circle cx="26" cy="20" r="7" fill="#e8c39a"/><circle cx="74" cy="20" r="7" fill="#e8c39a"/><ellipse cx="22" cy="70" rx="11" ry="17" fill="#b07a45" stroke="#7a4b22" stroke-width="4" transform="rotate(24 22 70)"/><ellipse cx="78" cy="70" rx="11" ry="17" fill="#b07a45" stroke="#7a4b22" stroke-width="4" transform="rotate(-24 78 70)"/><ellipse cx="50" cy="74" rx="22" ry="24" fill="#c08a52" stroke="#7a4b22" stroke-width="4"/><ellipse cx="50" cy="78" rx="13" ry="15" fill="#e8c39a"/><circle cx="50" cy="36" r="24" fill="#c08a52" stroke="#7a4b22" stroke-width="4"/><ellipse cx="50" cy="45" rx="12" ry="9" fill="#e8c39a"/><ellipse cx="50" cy="41" rx="5.5" ry="4" fill="#5b3507"/><path d="M50 45v4M50 49c-3 3-7 3-9 0M50 49c3 3 7 3 9 0" fill="none" stroke="#5b3507" stroke-width="2.6" stroke-linecap="round"/><circle cx="40" cy="32" r="4" fill="#2a1656"/><circle cx="60" cy="32" r="4" fill="#2a1656"/><circle cx="41.5" cy="30.5" r="1.5" fill="#fff"/><circle cx="61.5" cy="30.5" r="1.5" fill="#fff"/><path d="M50 58L34 50v16zM50 58l16-8v16z" fill="#ff5fa2" stroke="#b81e63" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="58" r="6" fill="#e83d85" stroke="#b81e63" stroke-width="3"/><ellipse cx="30" cy="94" rx="11" ry="6" fill="#b07a45" stroke="#7a4b22" stroke-width="3.5"/><ellipse cx="70" cy="94" rx="11" ry="6" fill="#b07a45" stroke="#7a4b22" stroke-width="3.5"/>'},
+ {id:'alarm', name:'Alarm Clock', t:'home toy', art:'<path d="M28 26L16 12M72 26l12-14" stroke="#8a5a12" stroke-width="6" stroke-linecap="round"/><ellipse cx="15" cy="14" rx="13" ry="9" fill="#ffd23f" stroke="#c46a00" stroke-width="3.5" transform="rotate(-34 15 14)"/><ellipse cx="85" cy="14" rx="13" ry="9" fill="#ffd23f" stroke="#c46a00" stroke-width="3.5" transform="rotate(34 85 14)"/><rect x="44" y="6" width="12" height="9" rx="4" fill="#c46a00"/><path d="M30 86l-8 10M70 86l8 10" stroke="#8a5a12" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="54" r="40" fill="#e83d5a" stroke="#a81e3c" stroke-width="4.5"/><circle cx="50" cy="54" r="31" fill="#fff6e3"/><g stroke="#a97a3a" stroke-width="3.4" stroke-linecap="round"><path d="M50 27v6M50 75v6M23 54h6M71 54h6M31 35l4 4M65 69l4 4M69 35l-4 4M35 69l-4 4"/></g><path d="M50 54V36" stroke="#2a1656" stroke-width="6" stroke-linecap="round"/><path d="M50 54l15 8" stroke="#2a1656" stroke-width="5" stroke-linecap="round"/><path d="M50 54l-12-14" stroke="#ff7a45" stroke-width="3.4" stroke-linecap="round"/><circle cx="50" cy="54" r="6" fill="#ffd23f" stroke="#c46a00" stroke-width="3"/><path d="M28 32c4-6 10-10 17-11" fill="none" stroke="#ffb5c4" stroke-width="6" stroke-linecap="round"/>'},
+ {id:'spellbook', name:'Spellbook', t:'magic home', art:'<path d="M22 12h56a8 8 0 0 1 8 8v68H30a8 8 0 0 1-8-8z" fill="#5b2fc4" stroke="#38167a" stroke-width="4"/><path d="M86 80H30a8 8 0 0 0-8 8 8 8 0 0 0 8 8h56z" fill="#ffe9bd" stroke="#c9a06a" stroke-width="3.5"/><path d="M22 12v68" stroke="#38167a" stroke-width="4"/><path d="M30 12v68" stroke="#8b5cf6" stroke-width="5"/><rect x="38" y="20" width="40" height="52" rx="6" fill="none" stroke="#ffd23f" stroke-width="3.5"/><path d="M58 30l4.5 11L74 42l-8.5 8 2.5 11.5L58 55l-10 6.5L50.5 50 42 42l11.5-1z" fill="#ffd23f" stroke="#d97a00" stroke-width="3" stroke-linejoin="round"/><circle cx="58" cy="46" r="4" fill="#12c2b2"/><path d="M46 68h24" stroke="#b18cff" stroke-width="4" stroke-linecap="round"/><path d="M78 12h8v30l-4-6-4 6z" fill="#e81e5b" stroke="#a80f3c" stroke-width="3" stroke-linejoin="round"/><g fill="#ffe066"><circle cx="42" cy="26" r="2.6"/><circle cx="74" cy="66" r="2.6"/><circle cx="42" cy="64" r="2"/></g>'},
+ {id:'telescope', name:'Telescope', t:'magic adventure city', art:'<path d="M46 58L26 96M52 58l4 38M58 56l22 38" stroke="#7a4b12" stroke-width="6.5" stroke-linecap="round"/><path d="M32 82h38" stroke="#a86e1e" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-32 50 44)"><rect x="6" y="34" width="20" height="17" rx="5" fill="#5b3507"/><rect x="22" y="31" width="34" height="23" rx="7" fill="#b5772e" stroke="#7a4b12" stroke-width="3.5"/><rect x="52" y="27" width="38" height="31" rx="8" fill="#d99a45" stroke="#7a4b12" stroke-width="4"/><rect x="52" y="27" width="10" height="31" fill="#ffd23f"/><ellipse cx="90" cy="42.5" rx="7" ry="15.5" fill="#3d2a10"/><ellipse cx="90" cy="42.5" rx="4.6" ry="11" fill="#35b6f2"/><ellipse cx="88.6" cy="37" rx="1.8" ry="4.4" fill="#b8ecff"/><rect x="26" y="35" width="58" height="6" rx="3" fill="#f3c47a" opacity=".85"/><circle cx="34" cy="58" r="6" fill="#ffd23f" stroke="#c46a00" stroke-width="3"/></g><circle cx="50" cy="57" r="8" fill="#8a5a12" stroke="#5b3507" stroke-width="3.5"/><g fill="#ffe066"><path d="M84 6l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="66" cy="10" r="3"/></g>'},
+ {id:'sword', name:'Knight Sword', t:'magic adventure royal', art:'<path d="M50 2l9 14v44H41V16z" fill="#c9d8f2" stroke="#7a8ab0" stroke-width="4" stroke-linejoin="round"/><path d="M50 6v54" stroke="#8a9ac4" stroke-width="4"/><path d="M45 18v38" stroke="#eaf2ff" stroke-width="4.5" stroke-linecap="round"/><rect x="18" y="58" width="64" height="11" rx="5.5" fill="#ffb52e" stroke="#c46a00" stroke-width="3.5"/><circle cx="18" cy="63.5" r="8" fill="#ffd23f" stroke="#c46a00" stroke-width="3.5"/><circle cx="82" cy="63.5" r="8" fill="#ffd23f" stroke="#c46a00" stroke-width="3.5"/><rect x="43" y="69" width="14" height="20" rx="5" fill="#6c3a14" stroke="#4a2608" stroke-width="3"/><path d="M43 75h14M43 82h14" stroke="#a86e1e" stroke-width="3.4"/><path d="M50 52l10 11.5L50 75l-10-11.5z" fill="#12c2b2" stroke="#087a6e" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 52l-4 11.5L50 75l4-11.5z" fill="#5fe8da"/><circle cx="50" cy="94" r="7" fill="#ffd23f" stroke="#c46a00" stroke-width="3.5"/>'},
+ {id:'shield', name:'Royal Shield', t:'magic royal adventure', art:'<path d="M50 4l38 10v34c0 26-16 40-38 48C28 88 12 74 12 48V14z" fill="#ffb52e" stroke="#a85a00" stroke-width="4.5" stroke-linejoin="round"/><path d="M50 12l30 8v28c0 21-12.5 32.5-30 39.5C32.5 80.5 20 69 20 48V20z" fill="#5b2fc4"/><path d="M50 12v75.5C32.5 80.5 20 69 20 48V20z" fill="#e83d5a"/><path d="M50 24l5.5 13.5L70 39l-11 9.5 3.4 14L50 55l-12.4 7.5 3.4-14L30 39l14.5-1.5z" fill="#ffd23f" stroke="#c46a00" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="44" r="5" fill="#fff3b0"/><g fill="#ffe9a8"><circle cx="50" cy="8" r="3.4"/><circle cx="18" cy="16" r="3"/><circle cx="82" cy="16" r="3"/><circle cx="15" cy="46" r="3"/><circle cx="85" cy="46" r="3"/><circle cx="50" cy="91" r="3"/></g><path d="M26 24c-2 8-2 16 0 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"/>'},
+ {id:'chest', name:'Treasure Chest', t:'adventure sea magic royal', art:'<path d="M10 44C10 24 28 12 50 12s40 12 40 32z" fill="#8a5426" stroke="#5b3507" stroke-width="4.5"/><path d="M10 44h80v42a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#a86a32" stroke="#5b3507" stroke-width="4.5"/><path d="M10 62h80M10 78h80" stroke="#7a4b22" stroke-width="4"/><path d="M24 18c-4 7-6 15-6 26v50h12V44c0-12 2-22 6-29zM76 18c4 7 6 15 6 26v50H70V44c0-12-2-22-6-29z" fill="#ffb52e" stroke="#a85a00" stroke-width="3"/><rect x="8" y="40" width="84" height="10" rx="5" fill="#ffd23f" stroke="#a85a00" stroke-width="3.5"/><rect x="39" y="38" width="22" height="26" rx="6" fill="#ffd23f" stroke="#a85a00" stroke-width="3.5"/><circle cx="50" cy="49" r="5.5" fill="#5b3507"/><rect x="47.5" y="49" width="5" height="9" rx="2.5" fill="#5b3507"/><g fill="#ffe066" stroke="#d97a00" stroke-width="2.4"><circle cx="26" cy="88" r="7"/><circle cx="76" cy="88" r="7"/><circle cx="50" cy="90" r="6"/></g><path d="M20 30c5-8 13-13 22-14" fill="none" stroke="#c98a52" stroke-width="6" stroke-linecap="round"/>'},
+ {id:'guitar', name:'Guitar', t:'home city toy', art:'<g transform="rotate(28 50 50)"><rect x="44" y="2" width="12" height="20" rx="5" fill="#6c3a14"/><g fill="#ffd23f"><circle cx="41" cy="8" r="3.4"/><circle cx="59" cy="8" r="3.4"/><circle cx="41" cy="17" r="3.4"/><circle cx="59" cy="17" r="3.4"/></g><rect x="45" y="20" width="10" height="34" fill="#8a5426" stroke="#5b3507" stroke-width="3"/><path d="M50 46c-10-7-26-3-29 9-2 8 3 13 2 19-1 13 11 24 27 24s28-11 27-24c-1-6 4-11 2-19-3-12-19-16-29-9z" fill="#e08a3a" stroke="#9a5a14" stroke-width="4.5"/><path d="M50 46c-10-7-26-3-29 9-2 8 3 13 2 19-1 13 11 24 27 24z" fill="#f0a04a"/><circle cx="50" cy="68" r="12" fill="#4a2608"/><circle cx="50" cy="68" r="15" fill="none" stroke="#ffd23f" stroke-width="3.5"/><rect x="36" y="86" width="28" height="7" rx="3.5" fill="#5b3507"/><g stroke="#ffe9bd" stroke-width="1.8"><path d="M47 6v84M50 6v84M53 6v84"/></g></g><g fill="#35d0f2"><path d="M84 18v18" stroke="#1290d8" stroke-width="4" stroke-linecap="round"/><ellipse cx="78" cy="38" rx="7" ry="5.4" transform="rotate(-18 78 38)"/><path d="M84 18c6 1 9 5 9 10-4-3-7-4-9-4z"/></g>'},
+ {id:'camera', name:'Camera', t:'city adventure home', art:'<rect x="30" y="16" width="26" height="14" rx="6" fill="#3d4a66"/><rect x="70" y="18" width="14" height="9" rx="4" fill="#e83d3d" stroke="#a81e1e" stroke-width="3"/><rect x="6" y="28" width="88" height="58" rx="13" fill="#52456b" stroke="#2a2144" stroke-width="4.5"/><path d="M6 44h88" stroke="#8a7ab0" stroke-width="7"/><rect x="12" y="33" width="17" height="9" rx="4.5" fill="#b8ecff"/><circle cx="82" cy="38" r="5" fill="#ffd23f"/><circle cx="50" cy="60" r="25" fill="#2a2144"/><circle cx="50" cy="60" r="25" fill="none" stroke="#c9b8e8" stroke-width="4.5"/><circle cx="50" cy="60" r="17" fill="#1a4fc4"/><circle cx="50" cy="60" r="10" fill="#35b6f2"/><circle cx="50" cy="60" r="5" fill="#123a7a"/><ellipse cx="42" cy="50" rx="7" ry="4.4" fill="#d8f6ff" transform="rotate(-32 42 50)"/><circle cx="60" cy="70" r="3" fill="#7ed6f2"/><rect x="78" y="70" width="11" height="6" rx="3" fill="#8a7ab0"/>'},
+ {id:'umbrella', name:'Umbrella', t:'city home nature', art:'<path d="M50 8v66c0 10 6 16 14 16 7 0 12-5 12-12" fill="none" stroke="#7a4b12" stroke-width="7" stroke-linecap="round"/><path d="M50 6C26 6 8 24 4 50c8-7 16-7 23 0 7-7 16-7 23 0 7-7 16-7 23 0 7-7 15-7 23 0C92 24 74 6 50 6z" fill="#ff5fa2" stroke="#b81e63" stroke-width="4" stroke-linejoin="round"/><path d="M50 6C38 8 30 26 27 50c7-7 16-7 23 0z" fill="#ffd23f"/><path d="M50 6c12 2 20 20 23 44-7-7-16-7-23 0z" fill="#12c2b2"/><path d="M50 6C26 6 8 24 4 50c8-7 16-7 23 0 3-24 11-42 23-44z" fill="#8b5cf6"/><path d="M50 6c24 0 42 18 46 44-8-7-16-7-23 0C70 26 62 8 50 6z" fill="#35b6f2"/><path d="M50 2v8" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="4" r="5" fill="#ffd23f" stroke="#c46a00" stroke-width="3"/><g fill="#fff" opacity=".9"><circle cx="38" cy="26" r="3.4"/><circle cx="63" cy="20" r="3"/><circle cx="16" cy="38" r="3"/></g>'},
+ {id:'wizardhat', name:'Wizard Hat', t:'magic toy', art:'<path d="M58 4c4 14-2 20-8 28 10 4 16 12 19 24l6 22H26c4-20 10-36 20-50C52 20 56 12 58 4z" fill="#5b2fc4" stroke="#38167a" stroke-width="4.5" stroke-linejoin="round"/><path d="M58 4c4 14-2 20-8 28 4 2 7 4 10 7-8 2-16 0-22-5 3-3 5-5 8-6C52 20 56 12 58 4z" fill="#7c4de8"/><path d="M28 66h44l3 12H25z" fill="#ffd23f"/><rect x="43" y="63" width="16" height="17" rx="4" fill="none" stroke="#a85a00" stroke-width="4.5"/><ellipse cx="50" cy="86" rx="48" ry="11" fill="#4c279f" stroke="#38167a" stroke-width="4"/><ellipse cx="50" cy="83" rx="48" ry="11" fill="#6c3fd4"/><g fill="#ffe066"><path d="M44 36l2.4 6.4 6.6.6-5 4.4 1.6 6.6-5.6-3.6-5.6 3.6 1.6-6.6-5-4.4 6.6-.6z"/><circle cx="62" cy="52" r="3.4"/><path d="M34 54l1.6 4.4 4.4 1.6-4.4 1.6L34 66l-1.6-4.4L28 60l4.4-1.6z"/><path d="M66 30a7 7 0 1 0 6 11 8.4 8.4 0 0 1-6-11z"/></g>'},
+ {id:'palette', name:'Paint Palette', t:'home city toy', art:'<path d="M86 22c10 8 12 22 5 32-6 9-16 8-22 12-5 3-4 10-9 15-6 7-18 9-30 6C14 83 4 68 7 50 10 28 30 12 54 12c13 0 25 4 32 10z" fill="#e8c39a" stroke="#a86e3a" stroke-width="4.5"/><ellipse cx="34" cy="70" rx="10" ry="7.5" fill="#c99a68" transform="rotate(-24 34 70)"/><g stroke="rgba(90,50,10,.35)" stroke-width="2.4"><circle cx="28" cy="34" r="10" fill="#e83d5a"/><circle cx="52" cy="26" r="10" fill="#ffd23f"/><circle cx="76" cy="36" r="10" fill="#35b6f2"/><circle cx="66" cy="60" r="9.5" fill="#2fd07a"/><circle cx="24" cy="56" r="8.5" fill="#8b5cf6"/></g><g fill="rgba(255,255,255,.75)"><ellipse cx="24" cy="30" rx="4" ry="2.6" transform="rotate(-30 24 30)"/><ellipse cx="48" cy="22" rx="4" ry="2.6" transform="rotate(-30 48 22)"/><ellipse cx="72" cy="32" rx="4" ry="2.6" transform="rotate(-30 72 32)"/><ellipse cx="62" cy="56" rx="3.6" ry="2.4" transform="rotate(-30 62 56)"/></g><g transform="rotate(38 74 78)"><rect x="70" y="52" width="8" height="34" rx="4" fill="#a86e1e"/><rect x="69" y="44" width="10" height="11" fill="#c9d8f2"/><path d="M69 46c0-9 2-14 5-19 3 5 5 10 5 19z" fill="#ff5fa2"/></g>'},
+ {id:'balloon', name:'Hot Balloon', t:'toy city adventure', art:'<path d="M50 4C28 4 14 20 14 38c0 16 12 27 22 34h28c10-7 22-18 22-34C86 20 72 4 50 4z" fill="#e83d5a" stroke="#a81e3c" stroke-width="4"/><path d="M50 4C38 4 30 20 30 38c0 16 5 27 9 34h11z" fill="#ffd23f"/><path d="M50 4c12 0 20 16 20 34 0 16-5 27-9 34H50z" fill="#12c2b2"/><path d="M14 38h72" stroke="rgba(120,20,60,.35)" stroke-width="4"/><path d="M36 72l6 10M64 72l-6 10M50 72v10" stroke="#7a4b12" stroke-width="3.6"/><path d="M36 82h28l-4 15H40z" fill="#a86a32" stroke="#7a4b12" stroke-width="3.5" stroke-linejoin="round"/><path d="M37 89h26" stroke="#7a4b12" stroke-width="3.4"/><ellipse cx="32" cy="22" rx="6" ry="10" fill="rgba(255,255,255,.55)" transform="rotate(18 32 22)"/><g fill="#fff"><circle cx="50" cy="24" r="3.4"/><circle cx="50" cy="52" r="3.4"/></g>'},
+ {id:'kite', name:'Kite', t:'toy nature city', art:'<path d="M50 66c-2 10 8 12 6 20-1 6-8 7-10 12" fill="none" stroke="#5b4a7a" stroke-width="3.6" stroke-linecap="round"/><path d="M50 4l34 30-34 34L16 34z" fill="#35b6f2" stroke="#0d6ea8" stroke-width="4" stroke-linejoin="round"/><path d="M50 4L16 34h34z" fill="#ff5fa2"/><path d="M50 4l34 30H50z" fill="#ffd23f"/><path d="M16 34h34v34z" fill="#12c2b2"/><path d="M84 34H50v34z" fill="#8b5cf6"/><path d="M50 4v64M16 34h68" stroke="rgba(40,16,90,.4)" stroke-width="3.4"/><circle cx="50" cy="34" r="7" fill="#fff" stroke="#c9b8e8" stroke-width="3"/><g stroke-linejoin="round" stroke-width="2.8"><path d="M53 74l-13-5 2 12zM53 74l13-7-1 13z" fill="#ff7a45" stroke="#c94a14"/><path d="M50 90l-12-6 1 12zM50 90l13-5-2 12z" fill="#2fd07a" stroke="#149a4e"/></g>'},
+ {id:'rocket', name:'Rocket', t:'toy city adventure', art:'<path d="M50 78c-6 6-8 12-6 20 4-3 6-3 6-8 0 5 2 5 6 8 2-8 0-14-6-20z" fill="#ff7a45"/><path d="M50 80c-3 4-4 8-3 13 2-2 3-2 3-5 0 3 1 3 3 5 1-5 0-9-3-13z" fill="#ffd23f"/><path d="M32 56C18 60 12 72 14 86c8-6 15-8 20-8zM68 56c14 4 20 16 18 30-8-6-15-8-20-8z" fill="#e83d5a" stroke="#a81e3c" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 3C66 16 72 34 72 54v26H28V54C28 34 34 16 50 3z" fill="#eaf2ff" stroke="#8a9ac4" stroke-width="4.5"/><path d="M50 3C66 16 72 34 72 54v26H50z" fill="#c9d8f2"/><path d="M50 3C60 11 67 22 70 34H30C33 22 40 11 50 3z" fill="#e83d5a"/><circle cx="50" cy="50" r="13" fill="#35b6f2" stroke="#8a9ac4" stroke-width="4.5"/><circle cx="50" cy="50" r="7" fill="#1a6ec4"/><ellipse cx="45" cy="44" rx="4.6" ry="3" fill="#d8f6ff" transform="rotate(-32 45 44)"/><rect x="28" y="70" width="44" height="10" fill="#ffd23f"/><g fill="#8b5cf6"><circle cx="38" cy="64" r="3"/><circle cx="62" cy="64" r="3"/></g>'},
+ {id:'pumpkin', name:'Pumpkin', t:'nature food magic', art:'<path d="M50 18c-2-8 2-14 10-16 1 7-2 12-6 16z" fill="#2f8a3a" stroke="#1e6e2a" stroke-width="3.5"/><path d="M56 12c8-6 18-6 24 0-6 6-16 7-24 2z" fill="#2fd07a"/><ellipse cx="50" cy="58" rx="44" ry="38" fill="#f2761e" stroke="#b84e08" stroke-width="4.5"/><ellipse cx="50" cy="58" rx="30" ry="38" fill="#ff8a2e"/><ellipse cx="50" cy="58" rx="15" ry="38" fill="#ffa03a"/><path d="M20 34c-5 14-5 34 0 48M80 34c5 14 5 34 0 48M35 24c-4 20-4 48 0 68M65 24c4 20 4 48 0 68" fill="none" stroke="#d9660c" stroke-width="3.6"/><path d="M34 50l8-9 3 12zM66 50l-8-9-3 12z" fill="#5b2d08"/><path d="M32 66c6 8 12 6 18 10 6-4 12-2 18-10-2 14-10 20-18 20S34 80 32 66z" fill="#5b2d08"/><path d="M42 72h7v8h-7zM54 74h7v7h-7z" fill="#ffe9bd"/><ellipse cx="28" cy="36" rx="5" ry="9" fill="rgba(255,220,170,.7)" transform="rotate(16 28 36)"/>'},
+ {id:'owl', name:'Owl', t:'nature magic', art:'<path d="M24 24L16 4l24 10zM76 24l8-20-24 10z" fill="#6c3fd4" stroke="#4c279f" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="50" cy="54" rx="34" ry="42" fill="#8b5cf6" stroke="#5b2fc4" stroke-width="4"/><path d="M18 46c-9 15-7 33 4 44 7-13 7-31-4-44zM82 46c9 15 7 33-4 44-7-13-7-31 4-44z" fill="#6c3fd4"/><ellipse cx="50" cy="70" rx="20" ry="24" fill="#e3d5ff"/><g fill="#b18cff"><ellipse cx="41" cy="66" rx="5.4" ry="3.6"/><ellipse cx="59" cy="66" rx="5.4" ry="3.6"/><ellipse cx="50" cy="79" rx="5.4" ry="3.6"/></g><circle cx="36" cy="37" r="14" fill="#fff"/><circle cx="64" cy="37" r="14" fill="#fff"/><circle cx="36" cy="38" r="7" fill="#2a1656"/><circle cx="64" cy="38" r="7" fill="#2a1656"/><circle cx="38.6" cy="35.4" r="2.4" fill="#fff"/><circle cx="66.6" cy="35.4" r="2.4" fill="#fff"/><path d="M42 49h16l-8 10z" fill="#ffb52e" stroke="#c46a00" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 94v5M42 94v5M58 94v5M64 94v5" stroke="#ffb52e" stroke-width="4.4" stroke-linecap="round"/><path d="M50 14l2.4 5.6L58 20l-4.4 3.8 1.4 5.8-5-3.2-5 3.2 1.4-5.8L42 20l5.6-.4z" fill="#ffd23f"/>'},
+ {id:'parrot', name:'Parrot', t:'nature sea adventure', art:'<path d="M34 62C26 76 24 88 28 99c8-8 14-20 15-32z" fill="#1290d8"/><path d="M42 66c-4 14-2 24 4 33 6-10 8-22 6-33z" fill="#e83d5a"/><ellipse cx="50" cy="56" rx="24" ry="30" fill="#12b866" stroke="#087a44" stroke-width="4" transform="rotate(10 50 56)"/><ellipse cx="58" cy="64" rx="13" ry="19" fill="#a8f0c4" transform="rotate(10 58 64)"/><path d="M34 38C22 44 18 60 24 76c12-4 20-16 20-30z" fill="#35b6f2" stroke="#0d6ea8" stroke-width="3.5"/><path d="M28 52c6 2 10 1 14-3M27 64c6 2 11 0 15-4" stroke="#0d84c9" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="60" cy="26" r="19" fill="#2fd07a" stroke="#087a44" stroke-width="4"/><path d="M60 7c2-5 8-7 13-5-1 5-5 8-9 9 5-1 10 1 12 5-6 3-13 2-17-2z" fill="#ff5fa2"/><ellipse cx="68" cy="28" rx="11" ry="12" fill="#fff"/><path d="M72 18c10 0 16 6 16 14-6 2-12 0-16-4 3 5 2 10-2 14-5-6-6-16 2-24z" fill="#ffb52e" stroke="#c46a00" stroke-width="3.4" stroke-linejoin="round"/><circle cx="63" cy="25" r="4.6" fill="#123d24"/><circle cx="64.8" cy="23.2" r="1.7" fill="#fff"/><ellipse cx="54" cy="36" rx="6" ry="4" fill="#ff9db0"/><path d="M48 86v8M42 94h12M66 84v8M60 92h12" stroke="#c46a00" stroke-width="4" stroke-linecap="round"/>'},
+ {id:'bee', name:'Bumblebee', t:'nature garden', art:'<ellipse cx="32" cy="24" rx="20" ry="12" fill="#c9f0ff" stroke="#7ec8e8" stroke-width="3.5" transform="rotate(-28 32 24)"/><ellipse cx="68" cy="24" rx="20" ry="12" fill="#e3f6ff" stroke="#7ec8e8" stroke-width="3.5" transform="rotate(28 68 24)"/><ellipse cx="50" cy="62" rx="32" ry="34" fill="#ffd23f" stroke="#c46a00" stroke-width="4.5"/><path d="M22 52c16 7 40 7 56 0 3 8 3 14 1 21-17 7-41 7-58 0-2-7-2-13 1-21z" fill="#3d2a10"/><path d="M30 84c12 5 28 5 40 0-6 8-12 12-20 12s-14-4-20-12z" fill="#3d2a10"/><path d="M40 34C34 22 26 16 17 15M60 34c6-12 14-18 23-19" fill="none" stroke="#3d2a10" stroke-width="4.4" stroke-linecap="round"/><circle cx="15" cy="15" r="6" fill="#3d2a10"/><circle cx="85" cy="15" r="6" fill="#3d2a10"/><circle cx="40" cy="44" r="5" fill="#2a1656"/><circle cx="60" cy="44" r="5" fill="#2a1656"/><circle cx="42" cy="42" r="1.8" fill="#fff"/><circle cx="62" cy="42" r="1.8" fill="#fff"/><ellipse cx="32" cy="52" rx="6.4" ry="4.2" fill="#ff9db0"/><ellipse cx="68" cy="52" rx="6.4" ry="4.2" fill="#ff9db0"/><path d="M44 51c4 4 8 4 12 0" fill="none" stroke="#7a4b12" stroke-width="3.6" stroke-linecap="round"/>'},
+ {id:'snail', name:'Snail', t:'nature garden', art:'<path d="M8 86c10-8 26-10 40-8l30 2c9 1 14 5 14 10 0 6-8 9-18 9H20C10 99 3 93 8 86z" fill="#5fe8c4" stroke="#12a87e" stroke-width="4"/><path d="M76 80c-2-16 2-30 12-40l8 6c-7 10-9 22-7 36z" fill="#5fe8c4" stroke="#12a87e" stroke-width="4"/><path d="M84 42C80 28 72 18 61 13M92 44c2-14-2-26-10-34" fill="none" stroke="#12a87e" stroke-width="5" stroke-linecap="round"/><circle cx="58" cy="12" r="8" fill="#fff" stroke="#12a87e" stroke-width="3.4"/><circle cx="82" cy="7" r="8" fill="#fff" stroke="#12a87e" stroke-width="3.4"/><circle cx="59" cy="13" r="3.8" fill="#123d2c"/><circle cx="83" cy="8" r="3.8" fill="#123d2c"/><circle cx="42" cy="50" r="36" fill="#ff8a5a" stroke="#c94a14" stroke-width="4.5"/><circle cx="42" cy="50" r="27" fill="#ffa03a"/><path d="M42 50a6 6 0 0 1 6 6 11 11 0 0 1-11 11 17 17 0 0 1-17-17 24 24 0 0 1 24-24 31 31 0 0 1 31 31" fill="none" stroke="#d9660c" stroke-width="5" stroke-linecap="round"/><g fill="#ffe9bd"><circle cx="24" cy="30" r="4.4"/><circle cx="62" cy="66" r="4"/><circle cx="18" cy="62" r="3.4"/></g><ellipse cx="86" cy="62" rx="6" ry="4" fill="#ff9db0"/><path d="M82 54c3 3 7 3 10 0" fill="none" stroke="#087a5c" stroke-width="3.4" stroke-linecap="round"/>'},
+ {id:'rose', name:'Rose', t:'nature garden royal', art:'<path d="M50 58v38" stroke="#1e8a42" stroke-width="7" stroke-linecap="round"/><path d="M50 78C36 68 22 68 12 76c6 12 22 16 38 8zM50 70c14-10 28-10 38-2-6 12-22 16-38 8z" fill="#2fd07a" stroke="#149a4e" stroke-width="3.5"/><path d="M46 80C36 76 26 76 17 79M54 72c10-4 20-4 29-1" stroke="#149a4e" stroke-width="3" fill="none"/><path d="M50 62c-8 0-14-6-15-14l8 3c-1-6 2-10 7-12 5 2 8 6 7 12l8-3c-1 8-7 14-15 14z" fill="#1e8a42"/><circle cx="50" cy="34" r="30" fill="#c21847" stroke="#8f0f34" stroke-width="4"/><path d="M22 26c8-10 20-14 28-8-2 8-10 13-18 13-5 0-9-2-10-5zM78 26c-8-10-20-14-28-8 2 8 10 13 18 13 5 0 9-2 10-5zM26 50c6 9 16 13 24 10-1-8-8-14-16-15-4 0-8 2-8 5zM74 50c-6 9-16 13-24 10 1-8 8-14 16-15 4 0 8 2 8 5z" fill="#e81e5b"/><circle cx="50" cy="34" r="16" fill="#ff5f8f"/><path d="M50 34a5 5 0 0 1 5 5 9.5 9.5 0 0 1-9.5 9.5A14 14 0 0 1 36 34.5 17 17 0 0 1 53 18" fill="none" stroke="#c21847" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="32" cy="20" rx="6" ry="3.6" fill="rgba(255,200,220,.8)" transform="rotate(-28 32 20)"/>'},
+ {id:'cherries', name:'Cherries', t:'food nature home', art:'<path d="M58 14C50 30 42 42 32 52M58 14c6 14 8 26 7 40" fill="none" stroke="#2f8a3a" stroke-width="5.4" stroke-linecap="round"/><path d="M56 14C58 2 70-4 86 0c1 15-9 26-25 24-4 0-7-4-5-10z" fill="#2fd07a" stroke="#149a4e" stroke-width="3.5"/><path d="M60 18C68 10 76 5 84 3" fill="none" stroke="#149a4e" stroke-width="3.2"/><circle cx="30" cy="72" r="25" fill="#d8143c" stroke="#8f0f28" stroke-width="4.5"/><circle cx="68" cy="78" r="23" fill="#e81e4a" stroke="#8f0f28" stroke-width="4.5"/><ellipse cx="20" cy="60" rx="8" ry="5" fill="#ff8fa8" transform="rotate(-32 20 60)"/><ellipse cx="58" cy="66" rx="7.4" ry="4.6" fill="#ff9db0" transform="rotate(-32 58 66)"/><circle cx="40" cy="84" r="3.4" fill="#ff708f"/><circle cx="78" cy="88" r="3" fill="#ff708f"/><path d="M24 52c4-3 8-3 12 0M62 59c4-3 8-3 11 0" fill="none" stroke="#8f0f28" stroke-width="3.4" stroke-linecap="round"/>'},
+ {id:'icecream', name:'Ice Cream', t:'food toy city', art:'<path d="M28 48h44L54 98a4.6 4.6 0 0 1-8 0z" fill="#e8a85a" stroke="#b8772e" stroke-width="4" stroke-linejoin="round"/><path d="M33 60l26 12M67 60L41 74M39 80l15 7" stroke="#c98a3a" stroke-width="3.6" stroke-linecap="round"/><circle cx="30" cy="38" r="17" fill="#12c2b2" stroke="#087a6e" stroke-width="3.5"/><circle cx="70" cy="38" r="17" fill="#8b5cf6" stroke="#5b2fc4" stroke-width="3.5"/><path d="M50 6C66 6 76 18 76 32c0 6-3 9-6 13-2 6-8 8-12 5-3 5-10 6-14 1-5 3-11 0-12-6-4-3-8-7-8-13C24 18 34 6 50 6z" fill="#ff8fc0" stroke="#d63d85" stroke-width="4"/><g stroke-linecap="round" stroke-width="4.4"><path d="M36 20l7 3" stroke="#ffd23f"/><path d="M56 14l7-2" stroke="#12c2b2"/><path d="M64 30l7 3" stroke="#fff"/><path d="M40 36l7 2" stroke="#8b5cf6"/></g><circle cx="50" cy="7" r="9" fill="#e81e3c" stroke="#a80f28" stroke-width="3"/><path d="M50 2c3-3 7-4 11-3" fill="none" stroke="#2f8a3a" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="4" r="3" fill="#ff9db0"/>'},
+ {id:'lollipop', name:'Lollipop', t:'food toy', art:'<rect x="46" y="58" width="8" height="42" rx="4" fill="#fff" stroke="#c9b8d9" stroke-width="3"/><circle cx="50" cy="34" r="32" fill="#fff" stroke="#d9c2e8" stroke-width="4"/><path d="M50 34a7 7 0 0 1 7 7 13 13 0 0 1-13 13 20 20 0 0 1-20-20 27 27 0 0 1 27-27 33 33 0 0 1 30 20" fill="none" stroke="#ff3d85" stroke-width="10" stroke-linecap="round"/><path d="M50 34a7 7 0 0 0-7-7 13 13 0 0 0-13 13" fill="none" stroke="#ff3d85" stroke-width="10" stroke-linecap="round"/><circle cx="50" cy="34" r="6" fill="#ff3d85"/><path d="M40 64l-12 10 14 3zM60 64l12 10-14 3z" fill="#35b6f2" stroke="#0d6ea8" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="66" r="7" fill="#12c2b2" stroke="#087a6e" stroke-width="3"/><ellipse cx="34" cy="16" rx="8" ry="4.6" fill="rgba(255,255,255,.85)" transform="rotate(-32 34 16)"/>'},
+ {id:'teapot', name:'Teapot', t:'home food', art:'<path d="M24 52C10 50 3 40 4 28c10 2 18 8 22 16z" fill="#35a3d8" stroke="#0d6ea8" stroke-width="3.5"/><path d="M78 44c13-4 20 5 17 15-3 11-14 15-22 11" fill="none" stroke="#0d6ea8" stroke-width="8"/><path d="M24 86c-6-20 2-42 20-48h14c18 6 26 28 20 48z" fill="#35b6f2" stroke="#0d6ea8" stroke-width="4.5"/><path d="M22 64c10 6 18-4 29 0s19 6 29 0c1 8 0 15-2 22H24c-2-7-3-14-2-22z" fill="#1290d8"/><ellipse cx="51" cy="38" rx="17" ry="7" fill="#0d84c9"/><path d="M36 36c2-9 8-13 15-13s13 4 15 13z" fill="#7ed6f2" stroke="#0d6ea8" stroke-width="3.5"/><circle cx="51" cy="19" r="7" fill="#ffd23f" stroke="#c46a00" stroke-width="3"/><g fill="#fff"><circle cx="38" cy="58" r="5"/><circle cx="62" cy="54" r="4"/><path d="M51 66l2.6 6.4L60 73l-5 4.4 1.6 6.6-5.6-3.6-5.6 3.6L47 77.4 42 73l6.4-.6z" fill="#ffd23f"/></g><ellipse cx="51" cy="92" rx="34" ry="6" fill="#0d6ea8"/><path d="M34 46c-4 5-6 11-6 18" fill="none" stroke="#b8ecff" stroke-width="6" stroke-linecap="round"/>'},
+ {id:'wateringcan', name:'Watering Can', t:'nature garden home tool', art:'<path d="M30 50L8 30l-5 8 20 24z" fill="#1290a8" stroke="#08707e" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="7" cy="33" rx="9" ry="6" fill="#35c2d8" stroke="#08707e" stroke-width="3.4" transform="rotate(38 7 33)"/><path d="M78 42c12-2 18 6 15 16-3 11-13 15-20 11" fill="none" stroke="#08707e" stroke-width="8"/><path d="M38 34c0-12 8-20 18-20s18 8 18 20" fill="none" stroke="#08707e" stroke-width="7"/><path d="M28 38h54l5 50a7 7 0 0 1-7 8H30a7 7 0 0 1-7-8z" fill="#12b5a3" stroke="#08707e" stroke-width="4.5"/><ellipse cx="55" cy="38" rx="27" ry="7" fill="#0a8a7c"/><ellipse cx="55" cy="37" rx="19" ry="4.6" fill="#123d38"/><path d="M25 62h60" stroke="#0a8a7c" stroke-width="6"/><circle cx="55" cy="78" r="11" fill="#ffd23f"/><g fill="#ff8fc0"><circle cx="55" cy="68" r="6"/><circle cx="45" cy="75" r="6"/><circle cx="65" cy="75" r="6"/><circle cx="48" cy="86" r="6"/><circle cx="62" cy="86" r="6"/></g><circle cx="55" cy="78" r="5.4" fill="#ffd23f"/><g fill="#7ed6f2"><path d="M6 48c3 4 3 7 0 9-3-2-3-5 0-9z"/><path d="M16 56c3 4 3 7 0 9-3-2-3-5 0-9z"/></g>'},
+ {id:'backpack', name:'Backpack', t:'adventure city toy', art:'<path d="M38 16c0-8 5-13 12-13s12 5 12 13" fill="none" stroke="#7a3a5c" stroke-width="7"/><path d="M24 30C12 36 8 52 12 70l10-4c-3-14-2-26 2-36zM76 30c12 6 16 22 12 40l-10-4c3-14 2-26-2-36z" fill="#c22a7a"/><path d="M50 12C70 12 82 28 82 52v34a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10V52C18 28 30 12 50 12z" fill="#ff5fa2" stroke="#b81e63" stroke-width="4.5"/><path d="M18 44c10 8 20 12 32 12s22-4 32-12V34C78 20 66 12 50 12S22 20 18 34z" fill="#ff8fc0"/><rect x="30" y="62" width="40" height="30" rx="10" fill="#8b5cf6" stroke="#5b2fc4" stroke-width="4"/><path d="M30 72h40" stroke="#5b2fc4" stroke-width="4"/><rect x="44" y="68" width="12" height="9" rx="4" fill="#ffd23f"/><path d="M50 30l3.4 8.4L62 39l-6.6 5.8 2 8.8L50 49l-7.4 4.6 2-8.8L38 39l8.6-.6z" fill="#ffd23f" stroke="#d97a00" stroke-width="2.6" stroke-linejoin="round"/><circle cx="82" cy="58" r="9" fill="#12c2b2" stroke="#087a6e" stroke-width="3"/><rect x="78" y="44" width="8" height="9" rx="3" fill="#35b6f2"/>'},
+ {id:'dice', name:'Lucky Dice', t:'toy home city', art:'<g transform="rotate(-12 38 62)"><rect x="8" y="34" width="58" height="58" rx="13" fill="#fff" stroke="#b8a8d9" stroke-width="4.5"/><g fill="#3d1e86"><circle cx="24" cy="50" r="7.4"/><circle cx="50" cy="50" r="7.4"/><circle cx="37" cy="63" r="7.4"/><circle cx="24" cy="77" r="7.4"/><circle cx="50" cy="77" r="7.4"/></g></g><g transform="rotate(16 72 34)"><rect x="46" y="8" width="52" height="52" rx="12" fill="#e83d5a" stroke="#a81e3c" stroke-width="4.5"/><g fill="#fff"><circle cx="60" cy="22" r="6.6"/><circle cx="84" cy="22" r="6.6"/><circle cx="60" cy="46" r="6.6"/><circle cx="84" cy="46" r="6.6"/></g><path d="M52 16h30" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"/></g>'},
+ {id:'mask', name:'Ball Mask', t:'royal magic city', art:'<path d="M8 34c14-10 30-12 42-4 12-8 28-6 42 4-2 22-14 36-30 36-6 0-10-3-12-8-2 5-6 8-12 8C22 70 10 56 8 34z" fill="#5b2fc4" stroke="#38167a" stroke-width="4.5" stroke-linejoin="round"/><path d="M8 34c14-10 30-12 42-4v32c-2 5-6 8-12 8C22 70 10 56 8 34z" fill="#7c4de8"/><path d="M18 44c6-7 18-7 24 0-6 7-18 7-24 0zM58 44c6-7 18-7 24 0-6 7-18 7-24 0z" fill="#1c0f3e"/><path d="M14 32c10-6 24-7 36-2M86 32c-10-6-24-7-36-2" fill="none" stroke="#ffd23f" stroke-width="4.4" stroke-linecap="round"/><g fill="#ffd23f"><circle cx="22" cy="60" r="3.4"/><circle cx="78" cy="60" r="3.4"/><circle cx="36" cy="64" r="2.8"/><circle cx="64" cy="64" r="2.8"/></g><path d="M50 22l9 12-9 12-9-12z" fill="#12c2b2" stroke="#087a6e" stroke-width="3.4"/><path d="M78 26C76 12 82 4 94 0c3 12-2 24-12 30zM86 30c6-10 8-18 6-28" fill="#ff5fa2" stroke="#b81e63" stroke-width="3"/><path d="M66 70l22 26" stroke="#c46a00" stroke-width="7" stroke-linecap="round"/><circle cx="89" cy="97" r="5" fill="#ffd23f"/>'},
+ {id:'necklace', name:'Pearl Necklace', t:'royal sea home', art:'<path d="M14 12c2 34 16 56 36 56s34-22 36-56" fill="none" stroke="#c9a06a" stroke-width="4"/><g fill="#fff" stroke="#d9c2d9" stroke-width="2.6"><circle cx="15" cy="20" r="7"/><circle cx="20" cy="38" r="7.6"/><circle cx="30" cy="53" r="8.2"/><circle cx="43" cy="63" r="8.6"/><circle cx="85" cy="20" r="7"/><circle cx="80" cy="38" r="7.6"/><circle cx="70" cy="53" r="8.2"/><circle cx="57" cy="63" r="8.6"/></g><g fill="#eaf6ff"><circle cx="17" cy="35" r="2.6"/><circle cx="27" cy="50" r="2.8"/><circle cx="77" cy="35" r="2.6"/><circle cx="67" cy="50" r="2.8"/></g><path d="M50 62l16 14-16 22-16-22z" fill="#12a8d8" stroke="#0d6ea8" stroke-width="4" stroke-linejoin="round"/><path d="M34 76h32M50 62l-7 14 7 22 7-22z" fill="none" stroke="#8fe0ff" stroke-width="3"/><path d="M50 56v8" stroke="#c46a00" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="58" r="5" fill="#ffd23f" stroke="#c46a00" stroke-width="2.6"/><path d="M42 70l5-4" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>'},
+ {id:'perfume', name:'Perfume Bottle', t:'home royal city', art:'<circle cx="50" cy="14" r="13" fill="#ffd23f" stroke="#c46a00" stroke-width="4"/><path d="M50 6l2.4 5.6L58 12l-4.4 3.8 1.4 5.8-5-3.2-5 3.2 1.4-5.8L42 12l5.6-.4z" fill="#fff3b0"/><rect x="42" y="26" width="16" height="12" rx="3" fill="#c46a00"/><path d="M38 38h24c12 6 18 16 18 30a30 28 0 0 1-60 0c0-14 6-24 18-30z" fill="#ffb5d4" stroke="#c94a86" stroke-width="4.5"/><path d="M22 62c9-6 17 3 28 0s19-6 28 0c1 18-11 32-28 32S21 80 22 62z" fill="#ff5fa2"/><ellipse cx="50" cy="72" rx="15" ry="17" fill="#fff3f8" stroke="#e86aa8" stroke-width="3"/><path d="M50 60c6 6 8 10 8 15a8 9 0 1 1-16 0c0-5 2-9 8-15z" fill="#ff8fc0"/><path d="M30 48c-3 5-5 10-5 16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g fill="#ffd9ea"><circle cx="18" cy="22" r="3.4"/><circle cx="84" cy="30" r="3"/><circle cx="76" cy="12" r="2.6"/></g>'},
+ {id:'duck', name:'Rubber Duck', t:'home toy sea', art:'<path d="M14 66C8 52 16 40 30 38c-2 8 0 14 4 18z" fill="#f0b41e"/><path d="M12 72c0-16 16-26 38-26 24 0 42 10 42 26 0 14-16 24-40 24S12 86 12 72z" fill="#ffd23f" stroke="#d97a00" stroke-width="4.5"/><path d="M30 66c10-8 26-8 36 2-6 10-18 15-30 12-7-2-10-8-6-14z" fill="#f0b41e"/><circle cx="68" cy="32" r="24" fill="#ffd23f" stroke="#d97a00" stroke-width="4.5"/><path d="M84 32c9-3 15 0 16 6-4 6-12 8-19 5-3-4-2-9 3-11z" fill="#ff7a45" stroke="#c94a14" stroke-width="3.4"/><path d="M84 39h14" stroke="#c94a14" stroke-width="3"/><circle cx="72" cy="28" r="5" fill="#2a1656"/><circle cx="74" cy="26" r="1.9" fill="#fff"/><path d="M62 12c2-6 8-9 14-8-1 6-6 10-11 11" fill="none" stroke="#d97a00" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="58" cy="40" rx="7" ry="4.6" fill="#ffb03a"/><g fill="#b8ecff"><circle cx="18" cy="94" r="6"/><circle cx="34" cy="97" r="4.6"/><circle cx="82" cy="95" r="5.4"/></g>'},
+ {id:'wrench', name:'Wrench', t:'tool city home', art:'<g transform="rotate(38 50 50)"><path d="M50 4a20 20 0 0 0-19 27l13-6 7 10-6 13a20 20 0 0 0 25-24L57 30l-7-10 6-13A20 20 0 0 0 50 4z" fill="#a8b8d4" stroke="#5d6b8a" stroke-width="4.5" stroke-linejoin="round"/><rect x="41" y="42" width="18" height="52" rx="9" fill="#93a5c4" stroke="#5d6b8a" stroke-width="4.5"/><rect x="46" y="48" width="8" height="34" rx="4" fill="#c9d8f2"/><circle cx="50" cy="86" r="5.4" fill="#5d6b8a"/><path d="M36 16c3-5 8-8 13-9" fill="none" stroke="#eaf2ff" stroke-width="5.4" stroke-linecap="round"/></g>'},
+ {id:'gear', name:'Brass Gear', t:'tool city magic', art:'<g fill="#e8a83a" stroke="#a85a00" stroke-width="3.4"><rect x="42" y="2" width="16" height="20" rx="4"/><rect x="42" y="2" width="16" height="20" rx="4" transform="rotate(45 50 50)"/><rect x="42" y="2" width="16" height="20" rx="4" transform="rotate(90 50 50)"/><rect x="42" y="2" width="16" height="20" rx="4" transform="rotate(135 50 50)"/><rect x="42" y="2" width="16" height="20" rx="4" transform="rotate(180 50 50)"/><rect x="42" y="2" width="16" height="20" rx="4" transform="rotate(225 50 50)"/><rect x="42" y="2" width="16" height="20" rx="4" transform="rotate(270 50 50)"/><rect x="42" y="2" width="16" height="20" rx="4" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="36" fill="#ffb52e" stroke="#a85a00" stroke-width="4.5"/><circle cx="50" cy="50" r="27" fill="#f0a020"/><circle cx="50" cy="50" r="15" fill="#7a4b12"/><circle cx="50" cy="50" r="15" fill="none" stroke="#ffd76a" stroke-width="4"/><g fill="#a85a00"><circle cx="50" cy="29" r="4.4"/><circle cx="71" cy="50" r="4.4"/><circle cx="50" cy="71" r="4.4"/><circle cx="29" cy="50" r="4.4"/></g><path d="M26 34c4-7 10-12 18-14" fill="none" stroke="#ffe9a8" stroke-width="6" stroke-linecap="round"/>'},
+ {id:'bell', name:'Golden Bell', t:'royal magic city', art:'<circle cx="50" cy="10" r="8" fill="none" stroke="#a85a00" stroke-width="6"/><path d="M50 16C32 16 24 32 24 52c0 12-4 18-10 24h72c-6-6-10-12-10-24 0-20-8-36-26-36z" fill="#ffb52e" stroke="#a85a00" stroke-width="4.5" stroke-linejoin="round"/><path d="M50 16C32 16 24 32 24 52c0 12-4 18-10 24h36z" fill="#ffd23f"/><path d="M22 62h56" stroke="#d97a00" stroke-width="5"/><rect x="10" y="74" width="80" height="9" rx="4.5" fill="#d97a00"/><circle cx="50" cy="90" r="9" fill="#e83d5a" stroke="#a81e3c" stroke-width="3.4"/><path d="M34 30c-4 7-6 15-6 24" fill="none" stroke="#fff3b0" stroke-width="7" stroke-linecap="round"/><g fill="#a85a00"><circle cx="34" cy="68" r="3.2"/><circle cx="50" cy="68" r="3.2"/><circle cx="66" cy="68" r="3.2"/></g><path d="M50 34l3 7.4L60.6 42l-5.8 5 1.8 7.6L50 50.6l-6.6 4 1.8-7.6-5.8-5 7.6-.6z" fill="#fff3b0"/>'},
+ {id:'top', name:'Spinning Top', t:'toy home', art:'<rect x="45" y="4" width="10" height="20" rx="5" fill="#7a4b12"/><circle cx="50" cy="7" r="8" fill="#e83d5a" stroke="#a81e3c" stroke-width="3.4"/><path d="M8 34c12-9 26-13 42-13s30 4 42 13c-4 26-20 46-42 58C28 80 12 60 8 34z" fill="#8b5cf6" stroke="#5b2fc4" stroke-width="4.5" stroke-linejoin="round"/><path d="M8 34c12-9 26-13 42-13v71C28 80 12 60 8 34z" fill="#a678f2"/><path d="M10 44c24 9 56 9 80 0-2 9-6 17-11 24-18 7-40 7-58 0-5-7-9-15-11-24z" fill="#ffd23f"/><path d="M24 72c16 6 36 6 52 0-7 8-16 15-26 20-10-5-19-12-26-20z" fill="#12c2b2"/><ellipse cx="50" cy="27" rx="30" ry="7" fill="#6c3fd4"/><g fill="#fff"><circle cx="32" cy="54" r="4.4"/><circle cx="50" cy="57" r="4.4"/><circle cx="68" cy="54" r="4.4"/></g><path d="M50 92v7" stroke="#5d6b8a" stroke-width="6" stroke-linecap="round"/><path d="M6 20c6-6 14-9 22-9M94 20c-6-6-14-9-22-9" fill="none" stroke="#7ed6f2" stroke-width="4.4" stroke-linecap="round"/>'},
+ {id:'starfish', name:'Starfish', t:'sea nature', art:'<path d="M50 4c5 0 8 6 9 14l3 12 12-5c8-3 15-2 18 2 3 5-1 11-8 16l-11 8 6 12c4 8 3 15-1 18-5 4-12 1-18-5l-10-9-10 9c-6 6-13 9-18 5-4-3-5-10-1-18l6-12-11-8C9 38 5 32 8 27c3-4 10-5 18-2l12 5 3-12c1-8 4-14 9-14z" fill="#ff8a4a" stroke="#c94a14" stroke-width="4.5" stroke-linejoin="round"/><path d="M50 14v30M50 44L24 34M50 44l26-10M50 44L34 72M50 44l16 28" stroke="#e86a2e" stroke-width="5" stroke-linecap="round"/><g fill="#ffe0bd"><circle cx="50" cy="24" r="4.4"/><circle cx="50" cy="40" r="5.4"/><circle cx="30" cy="38" r="4.4"/><circle cx="70" cy="38" r="4.4"/><circle cx="38" cy="64" r="4.4"/><circle cx="62" cy="64" r="4.4"/><circle cx="18" cy="32" r="3.2"/><circle cx="82" cy="32" r="3.2"/><circle cx="28" cy="78" r="3.2"/><circle cx="72" cy="78" r="3.2"/></g><circle cx="44" cy="48" r="3.4" fill="#7a2d08"/><circle cx="56" cy="48" r="3.4" fill="#7a2d08"/><path d="M44 56c4 4 8 4 12 0" fill="none" stroke="#7a2d08" stroke-width="3.2" stroke-linecap="round"/>'},
+ {id:'crab', name:'Crab', t:'sea nature', art:'<g stroke="#c94a14" stroke-width="7" stroke-linecap="round" fill="none"><path d="M24 66L8 78M28 76l-14 14M76 66l16 12M72 76l14 14"/></g><path d="M26 52C12 48 6 36 10 24c10-2 20 4 24 14-8-2-14 2-16 8 6 0 10 2 12 6zM74 52c14-4 20-16 16-28-10-2-20 4-24 14 8-2 14 2 16 8-6 0-10 2-12 6z" fill="#ff6a3d" stroke="#b83c0c" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="66" rx="34" ry="26" fill="#ff7a45" stroke="#b83c0c" stroke-width="4.5"/><ellipse cx="50" cy="74" rx="22" ry="16" fill="#ffb08a"/><path d="M38 46v-12M62 46V34" stroke="#b83c0c" stroke-width="6" stroke-linecap="round"/><circle cx="38" cy="30" r="10" fill="#fff" stroke="#b83c0c" stroke-width="3.4"/><circle cx="62" cy="30" r="10" fill="#fff" stroke="#b83c0c" stroke-width="3.4"/><circle cx="39" cy="31" r="4.8" fill="#2a1656"/><circle cx="63" cy="31" r="4.8" fill="#2a1656"/><circle cx="40.8" cy="29.2" r="1.8" fill="#fff"/><circle cx="64.8" cy="29.2" r="1.8" fill="#fff"/><path d="M42 66c5 5 11 5 16 0" fill="none" stroke="#7a2d08" stroke-width="3.8" stroke-linecap="round"/><ellipse cx="34" cy="66" rx="6.4" ry="4.2" fill="#ff9db0"/><ellipse cx="66" cy="66" rx="6.4" ry="4.2" fill="#ff9db0"/><g fill="#ffd9bd"><circle cx="36" cy="54" r="3.4"/><circle cx="64" cy="54" r="3.4"/><circle cx="50" cy="50" r="3"/></g>'},
+ {id:'jellyfish', name:'Jellyfish', t:'sea magic', art:'<g fill="none" stroke-linecap="round"><path d="M28 56c-6 10 6 14 0 24-4 7 0 12 4 16" stroke="#ff8fc0" stroke-width="7"/><path d="M50 60c-6 10 6 14 0 24-4 7 0 10 3 14" stroke="#b18cff" stroke-width="7"/><path d="M72 56c6 10-6 14 0 24 4 7 0 12-4 16" stroke="#ff8fc0" stroke-width="7"/><path d="M39 59c-4 8 5 12 1 20M61 59c4 8-5 12-1 20" stroke="#7ed6f2" stroke-width="5.4"/></g><path d="M14 54C14 26 30 8 50 8s36 18 36 46c-8 6-16 2-22-3-5 6-10 8-14 8s-9-2-14-8c-6 5-14 9-22 3z" fill="#ff8fc0" stroke="#d63d85" stroke-width="4.5" stroke-linejoin="round"/><path d="M50 8C30 8 14 26 14 54c8 6 16 2 22-3 5 6 10 8 14 8z" fill="#ffb5d4"/><path d="M34 16c-6 10-8 22-6 34M66 16c6 10 8 22 6 34" fill="none" stroke="#e86aa8" stroke-width="4"/><circle cx="40" cy="38" r="4.6" fill="#7a1450"/><circle cx="60" cy="38" r="4.6" fill="#7a1450"/><circle cx="41.8" cy="36.2" r="1.7" fill="#fff"/><circle cx="61.8" cy="36.2" r="1.7" fill="#fff"/><path d="M44 47c4 4 8 4 12 0" fill="none" stroke="#7a1450" stroke-width="3.4" stroke-linecap="round"/><g fill="rgba(255,255,255,.85)"><circle cx="30" cy="24" r="4"/><circle cx="70" cy="28" r="3.2"/><circle cx="56" cy="18" r="2.8"/></g>'},
+ {id:'cactus', name:'Cactus', t:'nature home', art:'<path d="M30 58H20a9 9 0 0 1-9-9V34a9 9 0 0 1 18 0v10h1zM70 50h10a9 9 0 0 0 9-9V26a9 9 0 0 0-18 0v10h-1z" fill="#12a86e" stroke="#087a4c" stroke-width="4"/><rect x="36" y="8" width="28" height="66" rx="14" fill="#17c47e" stroke="#087a4c" stroke-width="4.5"/><path d="M46 14v54M56 14v54" stroke="#0f9a64" stroke-width="4"/><g stroke="#d8ffe8" stroke-width="3" stroke-linecap="round"><path d="M41 26l-5-3M41 44l-5 2M60 34l5-3M60 56l5 2M20 34l-5-2M80 28l5-2"/></g><g fill="#ff8fc0"><circle cx="50" cy="6" r="7"/><circle cx="41" cy="11" r="6"/><circle cx="59" cy="11" r="6"/></g><circle cx="50" cy="10" r="4.6" fill="#ffd23f"/><path d="M26 74h48l-5 24a6 6 0 0 1-6 5H37a6 6 0 0 1-6-5z" fill="#e87a4a" stroke="#b84e1e" stroke-width="4"/><rect x="22" y="68" width="56" height="11" rx="5" fill="#f28a5a" stroke="#b84e1e" stroke-width="3.6"/><path d="M34 88h32" stroke="#c95e2a" stroke-width="4" stroke-linecap="round"/>'},
+ {id:'binoculars', name:'Binoculars', t:'adventure city tool', art:'<path d="M34 30c4-8 28-8 32 0" fill="none" stroke="#3d4a66" stroke-width="8"/><rect x="44" y="24" width="12" height="16" rx="4" fill="#5d6b8a"/><g stroke="#2a3a2c" stroke-width="4.5"><path d="M14 34h30l5 52a8 8 0 0 1-8 9H17a8 8 0 0 1-8-9z" fill="#2e6e4e"/><path d="M86 34H56l-5 52a8 8 0 0 0 8 9h24a8 8 0 0 0 8-9z" fill="#2e6e4e"/></g><rect x="16" y="24" width="26" height="14" rx="6" fill="#3d4a66"/><rect x="58" y="24" width="26" height="14" rx="6" fill="#3d4a66"/><circle cx="29" cy="78" r="15" fill="#16223f"/><circle cx="71" cy="78" r="15" fill="#16223f"/><circle cx="29" cy="78" r="10.5" fill="#1a6ec4"/><circle cx="71" cy="78" r="10.5" fill="#1a6ec4"/><ellipse cx="25" cy="72" rx="5" ry="3.2" fill="#b8ecff" transform="rotate(-32 25 72)"/><ellipse cx="67" cy="72" rx="5" ry="3.2" fill="#b8ecff" transform="rotate(-32 67 72)"/><path d="M13 52h34M87 52H53" stroke="#1e4d34" stroke-width="6"/><circle cx="50" cy="46" r="8" fill="#ffd23f" stroke="#c46a00" stroke-width="3.4"/>'},
+ {id:'scissors', name:'Scissors', t:'tool home city', art:'<path d="M46 52L18 6c-2-3 2-6 5-4l30 42z" fill="#c9d8f2" stroke="#7a8ab0" stroke-width="3.6" stroke-linejoin="round"/><path d="M54 52L82 6c2-3-2-6-5-4L47 44z" fill="#a8b8d4" stroke="#7a8ab0" stroke-width="3.6" stroke-linejoin="round"/><path d="M48 54L34 72M52 54l14 18" stroke="#c22a7a" stroke-width="9" stroke-linecap="round"/><ellipse cx="28" cy="84" rx="14" ry="12" fill="none" stroke="#ff5fa2" stroke-width="9" transform="rotate(-24 28 84)"/><ellipse cx="72" cy="84" rx="14" ry="12" fill="none" stroke="#ff5fa2" stroke-width="9" transform="rotate(24 72 84)"/><circle cx="50" cy="52" r="7.4" fill="#ffd23f" stroke="#c46a00" stroke-width="3.4"/><circle cx="50" cy="52" r="2.8" fill="#a85a00"/>'}
+);
+var OBJ_TAGS={key:'magic home adventure royal',ruby:'magic royal adventure',crown:'royal magic',
+ butterfly:'nature garden',potion:'magic',compass:'adventure sea tool',lantern:'home adventure magic',
+ mushroom:'nature garden magic',cupcake:'food home',anchor:'sea adventure',hourglass:'magic home royal',
+ feather:'magic nature',ring:'royal home',scroll:'adventure sea magic',teacup:'home food royal',
+ wand:'magic toy',shell:'sea nature',candle:'home magic royal',glass:'adventure city tool home',
+ apple:'food nature home magic'};
+OBJECTS.forEach(function(o){ if(!o.t) o.t=OBJ_TAGS[o.id]||'adventure'; });
 function objSvg(o){ return svg(o.art); }
 
 /* ---------- scenes, with hand-picked hiding places ---------- */
@@ -3495,13 +3588,31 @@ var SCENES = [
 ];
 function sceneById(id){ for(var i=0;i<SCENES.length;i++) if(SCENES[i].id===id) return SCENES[i]; }
 
-var CHAPTERS = [
- {name:'EASY', from:1, to:25, count:5, time:180, size:1.12, color:'linear-gradient(180deg,#5ee89a,#0a9a52)', note:'5 objects · big and friendly'},
- {name:'MEDIUM', from:26, to:50, count:7, time:210, size:1.0, color:'linear-gradient(180deg,#6fdcff,#0d84c9)', note:'7 objects · silhouettes appear'},
- {name:'HARD', from:51, to:75, count:10, time:240, size:.9, color:'linear-gradient(180deg,#ffb03a,#f2542d)', note:'10 objects · smaller, sneakier'},
- {name:'EXPERT', from:76, to:100, count:12, time:270, size:.82, color:'linear-gradient(180deg,#b18cff,#5b2fc4)', note:'12 objects · master detective'}
+/* The difficulty curve, and it is a real one. Five bands carry
+   the player from five big friendly treasures with nothing else
+   in the painting, up to fourteen small, tilted, half-camouflaged
+   ones sharing a crowded scene with eleven decoys that are not on
+   the list at all. Size, camouflage, rotation, edge-hugging
+   placement, seconds per treasure, wrong-tap cost and rewards
+   all move together, and they keep moving a little inside each
+   band too, so level 85 never feels like level 61. */
+var TIERS = [
+ {from:1,  to:10,  label:'Easy',   dots:1, color:'#12b866', count:5,  decoys:0, per:36, size:1.16, camo:1,   rot:10, pen:15, miss:0, mult:1,   sneak:-16, note:'big and friendly'},
+ {from:11, to:30,  label:'Normal', dots:2, color:'#1a9ad8', count:7,  decoys:4, per:28, size:1.02, camo:.98, rot:18, pen:25, miss:1, mult:1.4, sneak:2,   note:'decoys join the painting'},
+ {from:31, to:60,  label:'Hard',   dots:3, color:'#f2761e', count:9,  decoys:6, per:24, size:.91,  camo:.95, rot:27, pen:35, miss:2, mult:1.9, sneak:14,  note:'smaller, sneakier, edges matter'},
+ {from:61, to:85,  label:'Expert', dots:4, color:'#e84a1e', count:11, decoys:8, per:21, size:.82,  camo:.92, rot:35, pen:45, miss:2, mult:2.4, sneak:24,  note:'crowded scenes, silhouettes and word lists'},
+ {from:86, to:100, label:'Master', dots:5, color:'#8b5cf6', count:12, decoys:9, per:19, size:.74,  camo:.89, rot:43, pen:60, miss:3, mult:3,   sneak:34,  note:'master detective territory'}
 ];
-function chapterOf(n){ for(var i=0;i<CHAPTERS.length;i++) if(n<=CHAPTERS[i].to) return CHAPTERS[i]; return CHAPTERS[3]; }
+function tierOf(n){ for(var i=0;i<TIERS.length;i++) if(n<=TIERS[i].to) return TIERS[i]; return TIERS[4]; }
+function countFor(n){
+  if(n>=98) return 14;          /* the last three hunts are the biggest */
+  if(n>=93) return 13;
+  return tierOf(n).count;
+}
+function maxCoins(def){
+  var m=def.mult||1;
+  return Math.round(115*m) + def.count*10 + 3*Math.round((def.boss?25:15)*m/5)*5;
+}
 
 /* ---------- tiny helpers ---------- */
 function $(s){ return document.querySelector(s); }
@@ -3678,27 +3789,40 @@ function setMusic(on){
 
 /* ---------- level definitions ---------- */
 /* Every level is built from a fixed seed, so level 37 always hides
-   the same treasures in the same places — like a real game. */
+   the same treasures in the same places — like a real game. What
+   changes from level to level is everything else: how many
+   treasures, how many decoys, how small and tilted and washed
+   into the painting they are, how close to the edges they hide,
+   how much clock each one gets, and what a wrong tap costs. */
 function levelDef(n){
-  var d=LEVEL_DATA[n-1], scene=sceneById(d.sceneId), wi=d.world;
-  var count=[5,6,7,7,8,9,10,10,11,12][wi] + (d.boss?1:0);
-  count=Math.min(12,count);
+  var d=LEVEL_DATA[n-1], scene=sceneById(d.sceneId), wi=d.world, t=tierOf(n);
+  var count=countFor(n);
+  /* a gentle ramp inside the band, so the end of Hard is visibly
+     meaner than the start of it */
+  var p=(n-t.from)/Math.max(1,t.to-t.from);
   var mode='classic';
-  if(n>=16 && n%5===3) mode='silhouette';
-  if(n>=41 && n%7===4) mode='words';
-  if(n>=76 && n%4===2) mode='silhouette';
+  if(n>10 && n<=30){ if(n%5===3) mode='silhouette'; }
+  else if(n<=60 && n>30){ if(n%7===4) mode='words'; else if(n%4===2) mode='silhouette'; }
+  else if(n>60){ if(n%3===1) mode='silhouette'; else if(n%3===2) mode='words'; }
   var challenge = d.boss ? 'World finale' : mode==='silhouette' ? 'Silhouette hunt'
     : mode==='words' ? 'Word list only'
     : (n%6===0 ? 'Speed bonus' : n%6===3 ? 'No-mistake bonus' : 'Classic hunt');
   return {kind:'level', n:n, scene:scene, place:d.place, world:wi, boss:d.boss,
-          count:count, time:170+wi*14+(d.boss?30:0), size:Math.max(.8,1.14-wi*.038),
+          count:count, decoys:t.decoys+(d.boss?2:0),
+          time:count*t.per+(d.boss?15:0),
+          size:t.size-p*.03, camo:t.camo-p*.012, rotMax:t.rot,
+          penalty:t.pen, missTime:t.miss, mult:t.mult, sneak:t.sneak,
+          diff:t.label, dots:t.dots, diffColor:t.color, diffNote:t.note,
           mode:mode, challenge:challenge, seed:n*7919+13,
-          title:'Level '+n+' · '+d.place, sub:WORLDS[wi].name+' · '+challenge};
+          title:'Level '+n+' · '+d.place,
+          sub:t.label+' · '+challenge};
 }
 function freeDef(scene){
   var seed=(Math.random()*1e9)|0;
-  return {kind:'free', scene:scene, count:7, time:240, size:1.0, mode:'classic',
-          challenge:'Free hunt', seed:seed, title:scene.name, sub:'Free hunt · 7 treasures'};
+  return {kind:'free', scene:scene, count:7, decoys:4, time:210, size:.98, camo:.97,
+          rotMax:20, penalty:25, missTime:1, mult:1.2, sneak:6, diff:'Normal', dots:2,
+          mode:'classic', challenge:'Free hunt', seed:seed, title:scene.name,
+          sub:'Free hunt · 7 treasures · 4 decoys'};
 }
 function dailyDef(){
   var d=new Date();
@@ -3706,44 +3830,146 @@ function dailyDef(){
   var rnd=mulberry(key*31+7);
   var scene=SCENES[Math.floor(rnd()*12)];
   var names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  return {kind:'daily', scene:scene, count:8, time:240, size:.95, mode: d.getDate()%3===0?'silhouette':'classic',
+  return {kind:'daily', scene:scene, count:8, decoys:5, time:205, size:.92, camo:.95,
+          rotMax:26, penalty:30, missTime:1, mult:1.5, sneak:12, diff:'Hard', dots:3,
+          mode: d.getDate()%3===0?'silhouette':'classic',
           challenge:'Daily challenge', seed:key*104729+3, dayKey:key,
           title:names[d.getDay()]+"'s Challenge", sub:scene.name+' · bonus 150 coins'};
 }
+
+/* ---------- which treasures, in which level ---------- */
+/* The whole hundred levels are planned in one pass, in order, so
+   the planner can remember what it just used. A treasure that was
+   a target last level cannot be a target this level at all, one
+   from two levels ago is almost never picked, and anything that
+   has been resting a while gets a push back into the game. On top
+   of that, treasures lean toward the places they belong: teapots
+   toward kitchens, crabs toward coves, swords toward castles.
+   Yesterday's targets make excellent decoys, so they get a small
+   push into that pile instead. */
+var SCENE_TAGS={
+  bedroom:'home toy magic', garden:'nature garden magic', beach:'sea nature',
+  kitchen:'home food', castle:'royal magic adventure', jungle:'nature adventure garden',
+  toyshop:'toy home', city:'city adventure tool', pirate:'sea adventure',
+  candy:'food toy magic', underwater:'sea magic', library:'magic home adventure',
+  living:'home royal', garage:'tool city home', attic:'home magic adventure toy',
+  bathroom:'home sea toy', secret:'magic adventure royal'};
+function tagScore(o,sceneId){
+  var tags=' '+(SCENE_TAGS[sceneId]||'')+' ', s=0;
+  o.t.split(' ').forEach(function(x){ if(tags.indexOf(' '+x+' ')>=0) s+=18; });
+  return Math.min(s,36);
+}
+var LEVEL_PLAN=null;
+function levelPlan(){
+  if(LEVEL_PLAN) return LEVEL_PLAN;
+  var last={}, plan=[];
+  for(var n=1;n<=100;n++){
+    var d=LEVEL_DATA[n-1], t=tierOf(n), count=countFor(n);
+    var rnd=mulberry(n*104729+17);
+    var scored=OBJECTS.map(function(o){
+      var gap=last[o.id] ? n-last[o.id] : 99;
+      var rest = gap===1 ? -999 : gap===2 ? -95 : gap===3 ? -40
+               : gap>=9 ? 24 : gap>=6 ? 13 : 0;
+      return {o:o, gap:gap, score:rnd()*46+tagScore(o,d.sceneId)+rest};
+    }).sort(function(a,b){ return b.score-a.score; });
+    var targets=scored.slice(0,count);
+    targets.forEach(function(x){ last[x.o.id]=n; });
+    var want=t.decoys+(d.boss?2:0);
+    var decoys=scored.slice(count).map(function(x){
+      return {o:x.o, score:rnd()*46+tagScore(x.o,d.sceneId)+(x.gap<=2?14:0)};
+    }).sort(function(a,b){ return b.score-a.score; }).slice(0,want);
+    plan[n]={targets:targets.map(function(x){return x.o;}),
+             decoys:decoys.map(function(x){return x.o;})};
+  }
+  LEVEL_PLAN=plan;
+  return plan;
+}
+function huntObjects(def,rnd){
+  if(def.kind==='level') return levelPlan()[def.n];
+  var scored=OBJECTS.map(function(o){
+    return {o:o, score:rnd()*46+tagScore(o,def.scene.id)};
+  }).sort(function(a,b){ return b.score-a.score; });
+  return {targets:scored.slice(0,def.count).map(function(x){return x.o;}),
+          decoys:scored.slice(def.count,def.count+(def.decoys||0)).map(function(x){return x.o;})};
+}
+
+/* Extra hiding places beyond each painting's authored ones: the
+   corners, the top shelves, the clutter along the bottom edge.
+   Each scene shifts them a little, so they do not land on the
+   same pixels in every painting. */
+var EXTRA_SPOTS=[[5,36],[11,74],[17,26],[24,56],[31,40],[38,84],[44,20],[49,70],
+ [55,42],[61,78],[67,22],[73,56],[79,34],[85,62],[91,26],[96,66],[4,90],[96,90],
+ [15,94],[40,95],[59,94],[81,95],[7,17],[93,17],[50,15],[28,15],[72,15],[20,84],
+ [88,82],[46,86],[64,64],[35,66]];
+function spotPool(scene){
+  var h=0;
+  for(var i=0;i<scene.id.length;i++) h=(h*31+scene.id.charCodeAt(i))|0;
+  var dx=(Math.abs(h)%7)-3, dy=(Math.abs(h>>4)%7)-3;
+  var pool=scene.spots.slice();
+  EXTRA_SPOTS.forEach(function(p){
+    var x=Math.min(96,Math.max(4,p[0]+dx)), y=Math.min(95,Math.max(12,p[1]+dy));
+    var close=pool.some(function(q){ return Math.abs(q[0]-x)<4 && Math.abs(q[1]-y)<6; });
+    if(!close) pool.push([x,y]);
+  });
+  return pool;
+}
+function spotSneak(p){
+  var edge=Math.min(Math.min(p[0],100-p[0])*1.8, Math.min(p[1],100-p[1]));
+  return Math.max(0,28-edge) + (p[1]>78?6:p[1]<30?5:0);
+}
 function buildHunt(def){
   var rnd=mulberry(def.seed);
-  /* Constraint solver in the WFC spirit: every authored hiding
-     place (LDtk-style entity) scores itself against what is
-     already placed — spread first, then coverage of all four
-     quadrants, then a gentle penalty for hugging the edges.
-     Seeded, so level 37 always solves to the same hunt, and
-     validated by construction: nothing overlaps, nothing
-     clusters in one corner. */
-  var cands=def.scene.spots.map(function(p,i){
-    return {p:p, q:(p[0]>=50?1:0)+(p[1]>=50?2:0), noise:rnd()*7, i:i};
-  });
-  var picked=[], quad=[0,0,0,0];
-  while(picked.length<def.count && cands.length){
-    var best=null, bs=-1e9;
-    cands.forEach(function(c){
-      var minD=90;
-      picked.forEach(function(q){
-        var dx=(c.p[0]-q[0])*1.8, dy=c.p[1]-q[1];
-        minD=Math.min(minD, Math.sqrt(dx*dx+dy*dy));
-      });
-      var edge=Math.min(c.p[0],100-c.p[0],c.p[1],100-c.p[1]);
-      var score=(picked.length?minD*1.5:0) + (quad[c.q]===0?22:-quad[c.q]*7)
-              + Math.min(edge,14)*.7 + c.noise;
-      if(score>bs){ bs=score; best=c; }
+  var objs=huntObjects(def,rnd);
+  var total=objs.targets.length+objs.decoys.length;
+  /* Placement is seeded first and spread second — the old solver
+     spread first, which is why every level quietly chose nearly
+     the same places. Each hiding place draws a real random score,
+     difficulty tilts that score toward the edges and corners (and
+     away from them while the game is still being kind), and only
+     then does a minimum-distance pass keep things from piling up,
+     relaxing its grip until everything fits. */
+  var cands=spotPool(def.scene).map(function(p){
+    var sn=spotSneak(p);
+    return {p:p, sn:sn, score:rnd()*70 + sn*(def.sneak||0)/30};
+  }).sort(function(a,b){ return b.score-a.score; });
+  var picked=[];
+  function farEnough(c,th){
+    return picked.every(function(q){
+      var dx=(c.p[0]-q.p[0])*1.79, dy=c.p[1]-q.p[1];
+      return Math.sqrt(dx*dx+dy*dy)>=th;
     });
-    picked.push(best.p); quad[best.q]++;
-    cands=cands.filter(function(c){ return c!==best; });
   }
-  var objs=shuffled(OBJECTS,rnd).slice(0,def.count);
-  return picked.map(function(p,i){
-    return {obj:objs[i], x:p[0]+(rnd()*4-2), y:p[1]+(rnd()*4-2),
-            rot:(rnd()*36-18), scale:.92+rnd()*.2, found:false};
+  [16,13,11,9,7,0].forEach(function(th){
+    cands.forEach(function(c){
+      if(picked.length<total && picked.indexOf(c)<0 && farEnough(c,th)) picked.push(c);
+    });
   });
+  picked=picked.slice(0,total);
+  /* the treasures you actually need take the sneakier places as
+     the game hardens; early on, places are dealt out evenly */
+  picked.sort(function(a,b){
+    var w=(def.sneak||0)>0 ? 1 : 0;
+    return (b.sn*w*.55+b.score*.5)-(a.sn*w*.55+a.score*.5);
+  });
+  var dots=def.dots||2;
+  var sMin=.99-dots*.035;
+  function make(o,c,decoy){
+    return {obj:o, decoy:!!decoy,
+      x:Math.min(96.5,Math.max(3.5,c.p[0]+(rnd()*3-1.5))),
+      y:Math.min(95,Math.max(9,c.p[1]+(rnd()*3-1.5))),
+      rot:(rnd()*2-1)*(def.rotMax||18),
+      flip:((def.rotMax||18)>=26 && rnd()<.35) ? -1 : 1,
+      scale:sMin+rnd()*(1.12-sMin),
+      camo:Math.max(.8,(def.camo==null?1:def.camo)-rnd()*.035),
+      found:false};
+  }
+  var targets=objs.targets.map(function(o,i){ return make(o,picked[i],false); });
+  def.placedDecoys=objs.decoys.map(function(o,i){
+    return make(o,picked[objs.targets.length+i],true);
+  });
+  /* the tray lists treasures in a shuffled order, never in
+     hiding-place order, so it gives nothing away */
+  return shuffled(targets,rnd);
 }
 
 /* ---------- screens ---------- */
@@ -3862,9 +4088,10 @@ function howModal(){
     '<li><b>Look at the tray</b> at the bottom — those are the treasures hidden in the scene.</li>'+
     '<li><b>Drag to explore</b> and pinch, or tap +, to zoom right into the artwork.</li>'+
     '<li><b>Tap a treasure</b> when you spot it. Fast finds in a row build a combo bonus.</li>'+
-    '<li><b>Wrong taps</b> cost 25 points, so trust your eyes.</li>'+
+    '<li><b>Wrong taps</b> cost points, and from Normal onward a few seconds too. Paintings also hide <b>decoys</b> — real-looking treasures that are not on your tray — so check the tray before you tap.</li>'+
     '<li><b>Stuck?</b> The golden hint button flies you to a treasure and rings it in light, for 20 coins.</li>'+
-    '<li>Finish quickly with few mistakes to earn <b>3 stars</b>. Later levels hide silhouettes, word lists and up to 12 treasures.</li>'+
+    '<li>Levels climb from <b>Easy</b> (5 big treasures) through Normal, Hard and Expert to <b>Master</b>: 12 to 14 small, tilted treasures among eleven decoys, with silhouettes, word lists and a tighter clock. Sixty-two kinds of treasure rotate through the game, and no treasure is a target two levels in a row. Harder hunts pay up to three times the coins.</li>'+
+    '<li>Stuck for 25 seconds? The game gives you a <b>free hint</b> on its own, at every difficulty.</li>'+
     '</ol>'+
     '<div class="modal-btns"><button class="btn btn-green" id="mPlay">'+ICONS.play+'START HUNTING</button></div>'
   );
@@ -3896,7 +4123,7 @@ var stage=$('#stage'), world=$('#world');
 var IMG_W=1012, IMG_H=564;
 
 function startGame(def){
-  G.def=def; G.items=buildHunt(def);
+  G.def=def; G.items=buildHunt(def); G.decoys=def.placedDecoys||[];
   G.score=0; G.mistakes=0; G.combo=0; G.lastFind=0; G.hints=0; G.foundCount=0;
   G.timeLeft=def.time; G.playing=true; G.pausedByModal=false; G.intro=false;
   G.bestCombo=0; G.fever=false; G.feverDone=false; G.lastObject=null;
@@ -3951,25 +4178,50 @@ function updateHud(){
   hudText($('#scorePill'),'score',G.score.toLocaleString()+' pts');
   hudText($('#findCount'),'found',G.foundCount+'/'+(G.items.length||0));
 }
+/* a decoy costs once, then it stays faded and ruled out */
+function tapDecoy(b){
+  if(!b || b.classList.contains('ruled-out')) return;
+  b.classList.add('ruled-out');
+  var r=b.getBoundingClientRect();
+  missAt(r.left+r.width/2, r.top+r.height/2, 'NOT ON THE LIST!');
+}
 function placeObjects(){
   world.querySelectorAll('.hidden-obj,.hint-ring,.free-hint,.spark,.miss-x').forEach(function(e){e.remove();});
-  var base=G.worldW*0.070*G.def.size;
-  G.items.forEach(function(it,i){
+  /* How big a treasure looks and how big it is to tap are two
+     different numbers. The old code tied them together with a
+     floor underneath, so "smaller at high levels" quietly stopped
+     being true on a phone. The art now really does shrink, tilt,
+     flip and wash into the painting as levels climb, while the
+     tap area never drops below a comfortable 46 pixels. */
+  var base=G.worldW*0.0435*G.def.size;
+  function place(it,i,decoy){
     var b=document.createElement('button');
-    b.className='hidden-obj'; b.dataset.i=i;
-    b.setAttribute('aria-label','Hidden treasure');
-    var size=Math.max(46,base*it.scale);
-    b.style.width=size+'px'; b.style.height=size+'px';
+    b.className='hidden-obj'+(decoy?' decoy':'');
+    if(!decoy) b.dataset.i=i;
+    b.setAttribute('aria-label', decoy ? 'Something in the painting' : 'Hidden treasure');
+    var visual=Math.max(19,base*it.scale);
+    var tap=Math.max(46,visual*1.45);
+    b.style.width=tap+'px'; b.style.height=tap+'px';
     b.style.left=it.x+'%'; b.style.top=it.y+'%';
     b.innerHTML=objSvg(it.obj);
-    b.querySelector('svg').style.transform='rotate('+it.rot+'deg)';
-    b.addEventListener('click',function(e){ e.stopPropagation(); if(!dragMoved) findItem(i,b); });
+    var g=b.querySelector('svg');
+    g.style.width=visual+'px'; g.style.height=visual+'px';
+    g.style.transform='rotate('+it.rot+'deg) scaleX('+(it.flip||1)+')';
+    g.style.opacity=it.camo==null?1:it.camo;
+    if((G.def.dots||1)>=3) g.style.filter='none';  /* no sticker shadow once it gets hard */
+    b.addEventListener('click',function(e){
+      e.stopPropagation(); if(dragMoved) return;
+      if(decoy) tapDecoy(b); else findItem(i,b);
+    });
     world.appendChild(b);
     it.el=b;
-  });
+  }
+  (G.decoys||[]).forEach(function(it,i){ place(it,i,true); });
+  G.items.forEach(function(it,i){ place(it,i,false); });
 }
 function renderFindList(){
   var mode=G.def.mode;
+  $('#findList').className = G.items.length>=11 ? 'dense' : G.items.length>=9 ? 'snug' : '';
   $('#findList').innerHTML=G.items.map(function(it,i){
     if(mode==='words') return '<div class="chip word" id="chip'+i+'" style="animation-delay:'+(.35+i*.07)+'s"><span>'+it.obj.name+'</span></div>';
     return '<div class="chip'+(mode==='silhouette'?' sil':'')+'" id="chip'+i+'" style="animation-delay:'+(.35+i*.07)+'s">'+objSvg(it.obj)+
@@ -4025,7 +4277,7 @@ function findItem(i,el){
   clockAtFind=G.timeLeft; quietAtFreeHint=null; quietAtGlint=-99;
   clearFreeHint();
   $('#hintBtn').classList.remove('urgent');
-  var gained=150+(G.combo-1)*50;
+  var gained=Math.round((150+(G.combo-1)*50)*(1+((G.def.mult||1)-1)*.55)/5)*5;
   if(G.fever || G.combo>=4) gained*=2;
   G.score+=gained; S.coins+=(G.fever||G.combo>=4)?10:5;
   SFX.find(G.combo);
@@ -4070,7 +4322,7 @@ function findItem(i,el){
     setTimeout(winLevel, PERF?420:900);
   }
 }
-function missAt(clientX,clientY){
+function missAt(clientX,clientY,label){
   if(!G.playing) return;
   if(G.intro){ G.intro=false; clearTimeout(G.introTimer); $('#levelBanner').classList.remove('on'); return; }
   var near=null, nd=1e9;
@@ -4078,10 +4330,15 @@ function missAt(clientX,clientY){
     var b=i.el.getBoundingClientRect();
     var d=Math.hypot(b.left+b.width/2-clientX,b.top+b.height/2-clientY);
     if(d<nd){ nd=d; near={x:b.left+b.width/2,y:b.top+b.height/2}; } });
-  var soClose = near && nd<150;
+  var soClose = !label && near && nd<150;
   G.mistakes++;
   if(!soClose){ G.combo=0; G.lastFind=0; }
-  G.score=Math.max(0,G.score-(soClose?10:25));
+  var pen=G.def.penalty||25;
+  if(soClose) pen=Math.max(5,Math.round(pen*.4));
+  G.score=Math.max(0,G.score-pen);
+  var missSecs=(!soClose && G.def.missTime) ? G.def.missTime : 0;
+  if(missSecs){ G.timeLeft=Math.max(0,G.timeLeft-missSecs); clockAtFind-=missSecs; }
+  if(label) floatText(clientX,clientY-38,label,'#ffe066',20);
   if(soClose){
     var ang=Math.atan2(near.y-clientY,near.x-clientX);
     floatText(clientX,clientY-34,'SO CLOSE!','#ffe066',24);
@@ -4100,7 +4357,7 @@ function missAt(clientX,clientY){
     fxAdd({kind:'dot',x:clientX,y:clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,
       grav:420,drag:.08,s:3+Math.random()*3.5,c:i%2?'#ff8a7a':'#cdbcf7',life:.6});
   }
-  floatText(clientX, clientY-8, soClose?'−10':'−25', '#ff9d8a', 21);
+  floatText(clientX, clientY-8, '−'+pen+(missSecs?' · −'+missSecs+'s':''), '#ff9d8a', 21);
   var r=world.getBoundingClientRect();
   var x=(clientX-r.left)/r.width*100, y=(clientY-r.top)/r.height*100;
   var m=document.createElement('div'); m.className='miss-x'; m.innerHTML=ICONS.missX;
@@ -4169,8 +4426,8 @@ function stopAllMotion(){
 function starsFor(){
   var frac=G.timeLeft/G.def.time;
   var s=1;
-  if(frac>.22 && G.mistakes<=6) s=2;
-  if(frac>.45 && G.mistakes<=3 && G.hints<=1) s=3;
+  if(frac>.15 && G.mistakes<=8) s=2;
+  if(frac>.35 && G.mistakes<=4 && G.hints<=1) s=3;
   return s;
 }
 function winLevel(){
@@ -4182,7 +4439,7 @@ function winLevel(){
   var perfect=G.mistakes===0;
   if(perfect){ G.score+=300; S.perfect++; }
   G.score+=timeBonus;
-  var coins=30+st*20+(perfect?25:0);
+  var coins=Math.round((30+st*20+(perfect?25:0))*(def.mult||1));
   var firstDaily=false;
   if(def.kind==='daily' && S.dailyDoneOn!==def.dayKey){ coins+=150; firstDaily=true; S.dailyDoneOn=def.dayKey; S.dailies++; }
   if(def.kind==='level'){
@@ -4384,7 +4641,9 @@ stage.addEventListener('pointerdown',function(e){
   }
   pointers[e.pointerId]={x:e.clientX,y:e.clientY};
   if(Object.keys(pointers).length===1){ dragMoved=false; var ob=e.target.closest('.hidden-obj');
-    downAt={x:e.clientX,y:e.clientY,t:Date.now(),obj:ob?+ob.dataset.i:null,el:ob}; }
+    downAt={x:e.clientX,y:e.clientY,t:Date.now(),
+      obj:(ob && ob.dataset.i!=null)?+ob.dataset.i:null, el:ob,
+      decoy:(ob && ob.classList.contains('decoy'))?ob:null}; }
   if(Object.keys(pointers).length===2){
     var p=Object.values(pointers);
     pinchDist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
@@ -4429,6 +4688,7 @@ function endPointer(e){
   delete pointers[e.pointerId];
   if(count===1 && !wasDrag && downAt && Date.now()-downAt.t<600){
     if(downAt.obj!=null && downAt.el) findItem(downAt.obj,downAt.el);
+    else if(downAt.decoy) tapDecoy(downAt.decoy);
     else if(!e.target.closest('.zoom-ctrls,#toolRail,#minimap')) missAt(e.clientX,e.clientY);
   }
   if(!Object.keys(pointers).length){ pinchDist=0; if(wasDrag) startInertia(); setTimeout(function(){ dragMoved=false; },60); }
@@ -4580,12 +4840,8 @@ WORLDS.forEach(function(w,wi){
     LEVEL_DATA.push({n:wi*10+i+1, world:wi, place:l[0], sceneId:l[1], boss:i===9});
   });
 });
-function difficultyOf(n){
-  if(n<=20) return {label:'Easy', dots:1, color:'#12b866'};
-  if(n<=50) return {label:'Medium', dots:2, color:'#1a9ad8'};
-  if(n<=80) return {label:'Hard', dots:3, color:'#f2761e'};
-  return {label:'Expert', dots:4, color:'#8b5cf6'};
-}
+function difficultyOf(n){ var t=tierOf(n);
+  return {label:t.label, dots:t.dots, color:t.color, count:countFor(n)}; }
 function playerLevel(){ return 1+Math.floor((S.levelsDone*3+totalStars())/12); }
 function playerXp(){ return ((S.levelsDone*3+totalStars())%12)/12*100; }
 
@@ -5258,14 +5514,16 @@ function renderMap(){
       var cls='node '+(locked?'locked':S.done[n]?'done':'open')+(isCur?' current':'')+(d.boss?' boss':'')+
               (pendingUnlock===n?' just-unlocked':'');
       html+='<button class="'+cls+'" data-level="'+n+'" id="node'+n+'" style="left:'+(NODE_XY[i][0]/4)+'%;top:'+(NODE_XY[i][1]/11)+'%" '+
-        'aria-label="Level '+n+', '+d.place+(locked?', locked. Finish level '+(n-1)+' first':st?', '+st+' of 3 stars':isCur?', your current level':'')+'">'+
+        'aria-label="Level '+n+', '+d.place+', '+difficultyOf(n).label+', '+countFor(n)+' treasures'+(locked?', locked. Finish level '+(n-1)+' first':st?', '+st+' of 3 stars':isCur?', your current level':'')+'">'+
         (isCur?'<span class="halo"></span><span class="pin '+(NODE_XY[i][0]>200?'pin-l':'pin-r')+'">'+detectiveSvg()+'</span>':'')+
         '<span class="disc">'+
           (d.boss?'<span class="crown">'+ICONS.crown+'</span>':'')+
           (S.done[n]?'<span class="nstars">'+[1,2,3].map(function(k){return starSvg(k<=st);}).join('')+'</span>':'')+
           '<b>'+n+'</b>'+
           (locked?'<span class="lockbadge">'+ICONS.lock+'</span>':'')+
-        '</span><span class="nname">'+d.place+'</span></button>';
+        '</span><span class="nname">'+d.place+'</span>'+
+        '<span class="ndiff" style="--dc:'+difficultyOf(n).color+'">'+
+          difficultyOf(n).label.toUpperCase()+' · '+countFor(n)+'</span></button>';
     }
     html+='</section>';
     if(wi<9){
@@ -5349,11 +5607,13 @@ function introModal(n){
     (st?'<span class="best">'+[1,2,3].map(function(k){return starSvg(k<=st);}).join('')+'</span>':'')+
     '<span class="duo-peek">'+detectiveSvg()+'</span>'+
     '<div class="cap"><small>WORLD '+(d.world+1)+' · '+w.name+'</small><b>'+n+'. '+d.place.toUpperCase()+'</b>'+
-    '<span>'+def.challenge+(d.boss?' · world finale':'')+(S.done[n]?' · replay for a better score':'')+'</span></div></div>'+
+    '<span>'+def.challenge+((d.boss && def.challenge!=='World finale')?' · world finale':'')+(S.done[n]?' · replay for a better score':'')+'</span></div></div>'+
     '<div class="body">'+
-    '<div class="diff"><span class="dots">'+[1,2,3,4].map(function(k){
+    '<div class="diff"><span class="dots">'+[1,2,3,4,5].map(function(k){
         return '<i class="'+(k<=diff.dots?'on':'')+'"'+(k<=diff.dots?' style="background:'+diff.color+'"':'')+'></i>'; }).join('')+
-      '</span><b>'+diff.label+'</b><span>'+def.count+' treasures · '+fmtTime(def.time)+' on the clock</span></div>'+
+      '</span><span class="dlab" style="background:'+diff.color+'">'+diff.label.toUpperCase()+'</span>'+
+      '<span>'+def.count+' treasures · '+fmtTime(def.time)+' on the clock'+
+      (def.decoys?' · '+def.decoys+' decoys that are not on your list':' · '+def.diffNote)+'</span></div>'+
     '<p class="find-label">'+(def.mode==='silhouette'?'FIND THESE SHAPES':def.mode==='words'?'YOUR WORD LIST':'TREASURES HIDING HERE')+'</p>'+
     '<div class="intro-objs">'+hunt.map(function(it){
         if(def.mode==='words') return '<span class="infopill">'+it.obj.name+'</span>';
@@ -5363,7 +5623,7 @@ function introModal(n){
     '<div class="case-title">'+ICONS.glass+'<div><small>THE CASE</small><b>'+caseFor(def).title+'</b></div></div>'+
     missionsHtml(def,false)+
     '<div class="pillrow" style="margin-top:15px">'+
-      '<span class="infopill">'+COIN+'Up to '+(90+def.count*10+25+75)+' coins</span>'+
+      '<span class="infopill">'+COIN+'Up to '+maxCoins(def)+' coins</span>'+
       '<span class="infopill">'+starSvg(true)+'3 stars to earn</span>'+
       '<span class="infopill">'+ICONS.heart+S.lives+' lives</span></div>'+
     (S.timeBoost>0?'<button class="boost-row" id="mBoost" aria-pressed="false">'+ICONS.clock+
@@ -5441,7 +5701,7 @@ function renderDaily(){
     '<div class="body"><div class="pillrow">'+
       '<span class="infopill">'+ICONS.glass+def.scene.name+'</span>'+
       '<span class="infopill">'+ICONS.clock+fmtTime(def.time)+'</span>'+
-      '<span class="infopill">'+starSvg(true)+def.count+' treasures</span>'+
+      '<span class="infopill">'+starSvg(true)+def.count+' treasures · '+def.decoys+' decoys</span>'+
       '<span class="infopill">'+COIN+'+150 bonus</span></div>'+
     '<div class="week">'+names.map(function(nm,i){
         return '<div class="day'+(i===d.getDay()?' today':'')+'">'+nm.toUpperCase()+
@@ -6809,12 +7069,13 @@ function showFreeHint(){
 /* ---------- level entrance: camera push + title banner ---------- */
 function levelEntrance(def){
   var banner = $('#levelBanner');
-  var kick = def.kind==='level' ? 'WORLD '+(def.world+1)+' · LEVEL '+def.n
+  var kick = def.kind==='level' ? 'WORLD '+(def.world+1)+' · LEVEL '+def.n+' · '+(def.diff||'').toUpperCase()
            : def.kind==='daily' ? 'DAILY CHALLENGE' : 'FREE HUNT';
   var task = def.mode==='silhouette' ? 'Find <b>'+def.count+' silhouettes</b>'
            : def.mode==='words' ? 'Find <b>'+def.count+' treasures</b> from the word list'
            : 'Find <b>'+def.count+' hidden treasures</b>';
   if(def.boss) task += ' · world finale';
+  if(def.decoys) task += ' — and '+def.decoys+' decoys are hiding with them';
   banner.innerHTML = '<span class="lb-kick">'+kick+'</span>'+
     '<div class="lb-name">'+((def.place||def.scene.name)+'').toUpperCase()+'</div>'+
     '<div class="lb-rule">'+ICONS.glass+'</div>'+
@@ -6959,7 +7220,7 @@ function caseFor(def){
   return CASES[Math.min(9,wi)];
 }
 function missionsFor(def){
-  var n = def.n||7, bonus = def.boss?25:15;
+  var n = def.n||7, bonus = Math.round((def.boss?25:15)*(def.mult||1)/5)*5;
   var third = n%3===0
     ? {id:'hints', icon:ICONS.bulb, label:'Finish without a hint', bonus:bonus,
        test:function(){ return G.hints===0; }, alive:function(){ return G.hints===0; }}
