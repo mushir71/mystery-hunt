@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+  Mystery Hunt – Hidden Objects Adventure
+  © 2026 Mushir Studio. All rights reserved.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -2415,6 +2419,78 @@ html.perf .lb-banner .rays{animation:none}
   .lb-home{min-height:60px}
 }
 .daily-tag{top:-16px}
+
+/* ============================================================
+   DOWNLOAD APK — for people who arrive through a shared link.
+   A slim gold strip under the leaderboards (never a second
+   PLAY), plus the same offer in Invite & Earn. It only exists
+   online: inside the installed APK the page loads from file://,
+   the button stays hidden and home keeps its original spacing.
+   ============================================================ */
+.apk-strip{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:52px;
+  padding:5px 14px 5px 10px;border-radius:20px;text-decoration:none;overflow:hidden;isolation:isolate;
+  color:#5c2e00;border:2.5px solid #fff6d8;
+  background:radial-gradient(280px 110px at 6% -40%,rgba(255,255,255,.9),transparent 66%),
+    linear-gradient(180deg,#ffeeb0 0,#ffd23f 38%,#f5ac14 78%,#e08e04 100%);
+  box-shadow:0 6px 0 rgba(128,68,0,.9),0 16px 30px rgba(8,3,30,.5),
+    inset 0 2px 0 rgba(255,255,255,.9),inset 0 -8px 12px rgba(150,80,0,.28),inset 0 0 0 2px rgba(255,255,255,.35);
+  transition:transform .12s,box-shadow .12s,filter .15s}
+.apk-strip::before{content:"";position:absolute;z-index:0;left:3px;right:3px;top:3px;height:50%;
+  border-radius:16px 16px 50px 50px/14px 14px 28px 28px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.14) 72%,rgba(255,255,255,0))}
+.apk-strip>*{position:relative;z-index:1}
+.apk-strip[hidden]{display:none}
+.apk-strip:hover{filter:brightness(1.06) saturate(1.05)}
+.apk-strip:active{transform:translateY(5px);
+  box-shadow:0 1px 0 rgba(128,68,0,.9),0 8px 16px rgba(8,3,30,.45),
+    inset 0 2px 0 rgba(255,255,255,.8),inset 0 -6px 10px rgba(150,80,0,.25)}
+.apk-strip:focus-visible{outline:3px solid var(--brass-hi);outline-offset:3px}
+.apk-strip>svg{width:40px;height:40px;flex:0 0 auto;filter:drop-shadow(0 4px 5px rgba(90,45,0,.45))}
+.apk-strip .grow{flex:1;min-width:0;text-align:left}
+.apk-strip b{display:block;font-family:var(--font-display);font-weight:700;font-size:17.5px;
+  letter-spacing:.07em;line-height:1.05;color:#5c2e00;text-shadow:0 1px 0 rgba(255,248,210,.9);white-space:nowrap}
+.apk-strip small{display:block;font-weight:900;font-size:9.5px;letter-spacing:.07em;color:#7d4a00;
+  margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apk-free{flex:0 0 auto;font-family:var(--font-display);font-weight:700;font-size:11px;letter-spacing:.12em;
+  color:var(--brass-hi);background:linear-gradient(180deg,#3a1d82,#1c0f4e);border:1.5px solid var(--brass-line);
+  border-radius:999px;padding:4px 11px 4px 13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 8px rgba(90,45,0,.35)}
+.home-menu>*:nth-child(5){animation-delay:.42s}
+.home-menu>*:nth-child(6){animation-delay:.5s}
+/* the gold enamel again, full size, for Invite & Earn */
+.btn-gold{--btn-base:#8a4d00;color:#5c2e00;text-shadow:0 1px 0 rgba(255,248,210,.9);text-decoration:none;
+  background:linear-gradient(180deg,#ffeeb0 0,#ffd23f 38%,#f5ac14 78%,#e08e04 100%)}
+.apk-card .btn-gold{display:flex;width:100%;min-height:60px;margin-top:14px;font-size:17px;
+  padding:8px 14px;gap:10px;white-space:nowrap}
+.apk-card .btn-gold svg{width:36px;height:36px}
+/* home was already full, so when the strip shows, everything
+   gives back a few pixels and the progress pills still sit
+   clear above the navigation */
+@media(max-height:980px){
+  html.has-apk .home-inner{padding-top:calc(80px + env(safe-area-inset-top,0px));
+    padding-bottom:calc(var(--navh) + 16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.has-apk .logo h1{font-size:clamp(36px,8svh,76px)}
+  html.has-apk .logo .sub{margin-top:7px}
+  html.has-apk .logo .brand-byline{margin-top:8px}
+  html.has-apk .home-menu{gap:8px}
+  html.has-apk .home-menu .btn-play{min-height:68px}
+  html.has-apk .home-row{gap:10px}
+  html.has-apk .home-row .btn{min-height:56px}
+  html.has-apk .lb-home{min-height:54px}
+  html.has-apk .apk-strip{min-height:48px}
+  html.has-apk .home-progress{margin-top:6px}
+}
+@media(max-height:700px){
+  html.has-apk .logo h1{font-size:clamp(30px,7.2svh,54px)}
+  html.has-apk .home-menu .btn-play{min-height:58px}
+  html.has-apk .home-row .btn{min-height:50px}
+  html.has-apk .lb-home{min-height:48px}
+  html.has-apk .lb-home small{display:none}
+  html.has-apk .apk-strip{min-height:44px}
+  html.has-apk .apk-strip>svg{width:34px;height:34px}
+  html.has-apk .apk-strip small{display:none}
+  html.has-apk .home-progress{margin-top:4px}
+}
+@media(max-width:380px){.apk-free{display:none}.apk-strip b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -2469,6 +2545,7 @@ html.perf .lb-banner .rays{animation:none}
           <button class="btn btn-pink" id="inviteBtn"></button>
         </div>
         <button class="lb-home" id="boardsBtn"></button>
+        <a class="apk-strip" id="apkHome" href="https://mushir71.github.io/mystery-hunt/mystery-hunt.apk" download="mystery-hunt.apk" target="_blank" rel="noopener" hidden aria-label="Download the Mystery Hunt Android APK and install the app on your phone"></a>
         <div class="home-progress" id="homeProgress"></div>
       </div>
     </div>
@@ -3651,7 +3728,8 @@ function settingsModal(){
     '<div class="legal-row"><button id="tPrivacy">Privacy Policy</button><button id="tTerms">Terms of Service</button></div>'+
     '<div class="about-brand"><span class="brand-seal" aria-hidden="true">M</span>'+
       '<div><b>MUSHIR STUDIO</b><p>Mystery Hunt was designed and created by Mushir Ahmed. Thanks for playing, detective — the next mystery is already hiding somewhere.</p></div></div>'+
-    '<p class="sub" style="margin:14px 4px 0;font-size:12px;line-height:1.55">Your progress saves automatically on this phone — no account needed. No ads or analytics provider are connected in this build, so there is nothing to consent to yet. When AdMob arrives for Android, the game will ask for consent first — and it will never show an ad during a hunt.</p>'
+    '<p class="sub" style="margin:14px 4px 0;font-size:12px;line-height:1.55">Your progress saves automatically on this phone — no account needed. No ads or analytics provider are connected in this build, so there is nothing to consent to yet. When AdMob arrives for Android, the game will ask for consent first — and it will never show an ad during a hunt.</p>'+
+    '<p style="margin:16px 4px 0;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#7a5a30">© 2026 Mushir Studio. All rights reserved.</p>'
   );
   $('#tPrivacy').onclick=function(){ SFX.tap(); legalModal('privacy'); };
   $('#tTerms').onclick=function(){ SFX.tap(); legalModal('terms'); };
@@ -5616,6 +5694,23 @@ function copyText(t,done){
    open. Invite & Earn, WhatsApp, copy and the victory share all
    use this one value. */
 var GAME_URL='https://mushir71.github.io/mystery-hunt/';
+/* The installable Android app, hosted beside the game on Mushir's
+   own GitHub Pages site. People who open a shared link can put the
+   game on their phone for good instead of hunting the link again.
+   Online only: the installed APK loads this file from file:// (and
+   carries no internet permission), so the download button never
+   shows to someone who already has the app. */
+var APK_URL='https://mushir71.github.io/mystery-hunt/mystery-hunt.apk';
+var SHOW_APK=(location.protocol==='https:'||location.protocol==='http:');
+var APK_ICON=svg(
+  '<rect x="28" y="9.5" width="44" height="88" rx="12" fill="#180a38"/>' +
+  '<rect x="28" y="6" width="44" height="88" rx="12" fill="url(#mhPlum)"'+ol(LN.plum)+'/>' +
+  '<rect x="35" y="17" width="30" height="57" rx="6" fill="url(#mhSky)" stroke="#180a38" stroke-width="3"/>' +
+  '<path d="M35 62q8-9 15-2t15-4v18H35z" fill="rgba(13,111,196,.55)"/>' +
+  '<path d="M43 23h14v15h8.5L50 57 34.5 38H43z" fill="url(#mhGold)"'+ol(LN.gold,4)+'/>' +
+  '<path d="M40 11.5h20" stroke="rgba(255,255,255,.55)" stroke-width="3.5" stroke-linecap="round"/>' +
+  '<circle cx="50" cy="84.5" r="4.6" fill="url(#mhRGold)" stroke="#b35e00" stroke-width="2"/>' +
+  spec(40,14,8,4,-24,.8) + spark4(84,12,8) + spark4(15,26,6,'#b8ecff'));
 function shareText(t){
   /* The link travels inside the text, not in a separate url field:
      several share targets (WhatsApp on Android among them) keep
@@ -5652,6 +5747,14 @@ function renderInvite(){
       '<div class="code-plate"><b>'+S.refCode+'</b><button class="btn btn-sky copy-btn" id="copyCode">'+ICONS.copy+'COPY</button></div>'+
       '<div class="share-row"><button class="btn btn-green" id="shareInvite">'+ICONS.share+'SHARE INVITE</button>'+
       '<button class="btn btn-wa" id="waInvite">'+ICONS.chat+'WHATSAPP</button></div></div>'+
+    (SHOW_APK
+      ? '<div class="card apk-card"><div class="reward-row">'+
+          '<span class="art" style="width:66px;height:66px">'+APK_ICON+'</span>'+
+          '<div class="grow"><b>Keep the game on your phone</b>'+
+          '<p>Download the Android APK once and Mystery Hunt lives on your home screen — no link to find again, and it plays completely offline.</p></div></div>'+
+          '<a class="btn btn-gold" id="apkInvite" href="'+APK_URL+'" download="mystery-hunt.apk" target="_blank" rel="noopener">'+APK_ICON+'DOWNLOAD APK — FREE</a>'+
+          '<p class="hint-line" style="margin:11px 2px 0">Android may ask you to allow installing from your browser. That is normal for an APK from outside the Play Store, and the file comes straight from Mushir Studio.</p></div>'
+      : '')+
     '<h3 class="sec-label">HAVE A FRIEND\'S CODE?<small>'+
       (S.refWelcome?'You already claimed your welcome bonus'+(S.referredBy?' with code '+escapeHtml(S.referredBy):'')+'. One bonus per detective.':'Enter it once and this phone pays you 200 coins and 2 hints right away.')+'</small></h3>'+
     '<div class="card">'+(S.refWelcome
@@ -5681,6 +5784,7 @@ function renderInvite(){
   /* Copy takes the whole invite — clickable link and code together.
      Copying the bare code left people pasting text nobody could tap. */
   $('#copyCode').onclick=function(){ SFX.coin(); track('invite_share',{via:'copy'}); copyText(inviteMessage(),function(){ toast('Invite link and code '+S.refCode+' copied — paste it in WhatsApp.'); }); };
+  var ap=$('#apkInvite'); if(ap) ap.onclick=function(){ SFX.tap(); track('apk_download',{via:'invite'}); };
   $('#shareInvite').onclick=function(){ SFX.tap(); track('invite_share',{via:'share'}); shareText(inviteMessage()); };
   $('#waInvite').onclick=function(){
     SFX.tap(); track('invite_share',{via:'whatsapp'});
@@ -6839,6 +6943,14 @@ $('#dailyBtn').insertAdjacentHTML('beforeend',ICONS.calendar+'<span class="bt">D
 $('#howBtn').innerHTML=ICONS.glass+'<span class="bt">HOW TO PLAY<small>QUICK GUIDE</small></span>';
 paintBoardsBtn();
 $('#inviteBtn').innerHTML=ICONS.gift+'<span class="bt">INVITE<small>&amp; EARN COINS</small></span>';
+/* the download strip appears only online (see SHOW_APK) */
+if(SHOW_APK){
+  document.documentElement.classList.add('has-apk');
+  var apkHome=$('#apkHome');
+  apkHome.innerHTML=APK_ICON+'<span class="grow"><b>DOWNLOAD APK</b><small>INSTALL ON YOUR PHONE · OFFLINE</small></span><span class="apk-free">FREE</span>';
+  apkHome.hidden=false;
+  apkHome.onclick=function(){ audio(); SFX.tap(); track('apk_download',{via:'home'}); };
+}
 $('#achBtn').innerHTML=ICONS.trophy;
 $('#musicBtn').innerHTML=S.music?ICONS.music:ICONS.musicOff;
 /* music choice is saved, but phones only allow audio after a tap */
