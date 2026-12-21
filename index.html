@@ -5576,11 +5576,14 @@ function copyText(t,done){
     navigator.clipboard.writeText(t).then(function(){ if(done) done(); },fallback);
   else fallback();
 }
-/* The real, playable game link. It is written out in full here —
-   never read from the page address, because inside the app shell
-   (and inside the offline APK) that address is an internal file
-   path nobody else could open. */
-var GAME_URL='https://muse.ai/s/mystery-hunt-hidden-objects-adventure-xzw6xqagxlas3xf/9JxwpnHLkkI90bWRMO4PyGbB2mJFw0X2860WBPtb5yQ';
+/* The real, playable game link: Mushir's own GitHub Pages site,
+   so chat previews carry Mushir Studio branding and nothing else.
+   It is written out in full here — never read from the page
+   address, because inside the app shell (and inside the offline
+   APK) that address is an internal file path nobody else could
+   open. Invite & Earn, WhatsApp, copy and the victory share all
+   use this one value. */
+var GAME_URL='https://mushir71.github.io/mystery-hunt/';
 function shareText(t){
   /* The link travels inside the text, not in a separate url field:
      several share targets (WhatsApp on Android among them) keep
