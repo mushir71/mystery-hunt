@@ -1616,6 +1616,36 @@ body{background:var(--night);font-family:var(--font-body)}
 .hidden-obj.glint svg{animation:glint .9s ease-in-out}
 @keyframes glint{0%,100%{filter:drop-shadow(0 2px 2px rgba(30,12,0,.55))}
   42%{filter:drop-shadow(0 0 12px #fff3b0) drop-shadow(0 0 26px rgba(255,210,63,.95)) brightness(1.45)}}
+/* the free hint: one soft ring, one small label, nothing that
+   asks a cheap phone to repaint more than a single circle */
+.free-hint{position:absolute;z-index:6;pointer-events:none;
+  transform:translate(-50%,-50%);animation:freeHintLife 4.6s ease-in-out forwards}
+.free-hint .fh-ring{position:absolute;inset:0;border-radius:50%;
+  border:3.5px solid rgba(255,220,110,.95);
+  background:radial-gradient(circle,rgba(255,226,130,.30) 0,rgba(255,210,63,.13) 55%,transparent 72%);
+  box-shadow:0 0 0 2.5px rgba(255,255,255,.75),0 0 30px rgba(255,205,60,.75);
+  animation:freeHintPulse 1.5s ease-in-out infinite}
+.free-hint .fh-tag{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  padding:5px 13px 5px 8px;border-radius:999px;color:#6b3200;
+  font-family:"Fredoka","Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;
+  font-size:13px;letter-spacing:.09em;line-height:1;
+  background:linear-gradient(180deg,#fff6c8,#ffd76a 58%,#ffb52e);
+  border:2.5px solid #fff;box-shadow:0 6px 16px rgba(90,50,0,.4)}
+.free-hint .fh-tag svg{width:17px;height:17px;flex:0 0 auto}
+.free-hint .fh-tag::after{content:"";position:absolute;left:50%;top:100%;
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes freeHintPulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.14);opacity:.6}}
+@keyframes freeHintLife{0%{opacity:0}7%{opacity:1}84%{opacity:1}100%{opacity:0}}
+.hidden-obj.free-pulse{animation:freeObjPulse 1.5s ease-in-out 3}
+@keyframes freeObjPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}
+  50%{transform:translate(-50%,-50%) scale(1.13)}}
+.chip.free-hint-chip{border-color:#ffb52e;
+  box-shadow:0 3px 0 rgba(180,120,40,.45),0 0 0 3px rgba(255,210,63,.85),0 0 20px rgba(255,205,60,.8)}
+@media(prefers-reduced-motion:reduce){
+  .free-hint .fh-ring,.hidden-obj.free-pulse{animation:none}
+  .free-hint{animation:freeHintLife 5.2s linear forwards}
+}
 .hidden-obj.found svg{animation:foundPop .5s cubic-bezier(.2,1.7,.4,1) forwards}
 @keyframes foundPop{
   0%{transform:scale(1)}
@@ -3740,7 +3770,7 @@ function updateHud(){
   hudText($('#findCount'),'found',G.foundCount+'/'+(G.items.length||0));
 }
 function placeObjects(){
-  world.querySelectorAll('.hidden-obj,.hint-ring,.spark,.miss-x').forEach(function(e){e.remove();});
+  world.querySelectorAll('.hidden-obj,.hint-ring,.free-hint,.spark,.miss-x').forEach(function(e){e.remove();});
   var base=G.worldW*0.070*G.def.size;
   G.items.forEach(function(it,i){
     var b=document.createElement('button');
@@ -3810,6 +3840,8 @@ function findItem(i,el){
   var now=Date.now();
   G.combo = (now-G.lastFind<COMBO_WINDOW && G.lastFind) ? G.combo+1 : 1;
   G.lastFind=now; lastActionAt=now;
+  clockAtFind=G.timeLeft; quietAtFreeHint=null; quietAtGlint=-99;
+  clearFreeHint();
   $('#hintBtn').classList.remove('urgent');
   var gained=150+(G.combo-1)*50;
   if(G.fever || G.combo>=4) gained*=2;
@@ -6355,26 +6387,114 @@ function updateProgress(){
   $('#huntProgress').classList.toggle('done', G.foundCount>=total);
 }
 /* Anti-frustration, from the puzzle pass: a player who is stuck
-   gets light, not a paywall. After a quiet stretch a hiding
-   treasure catches a glint, and the hint button starts to glow. */
+   gets light, not a paywall. A hiding treasure glints after a
+   quiet stretch, the hint button starts to glow, and at 25
+   seconds without a find the game simply gives a free hint —
+   one soft ring around a remaining treasure, no coins spent. */
 var lastActionAt = 0, glintTimer = null;
+/* Quiet time is read off the level clock itself, not the wall
+   clock: G.timeLeft only drains while the player is really
+   playing, so the banner, a pause menu, a modal or another app
+   never count against them, and no visibility quirk can stop
+   the hint from ever arriving. */
+var clockAtFind = 0, quietAtGlint = -99, quietAtFreeHint = null;
+var GLINT_AFTER = 15, FREE_HINT_AFTER = 25, FREE_HINT_AGAIN = 20;
 function armGentleHelp(){
   lastActionAt = Date.now();
+  clockAtFind = G.timeLeft; quietAtGlint = -99; quietAtFreeHint = null;
   clearInterval(glintTimer);
-  glintTimer = setInterval(function(){
-    if(!G.playing || !$('#game').classList.contains('on')) return;
-    var quiet = Date.now()-lastActionAt;
-    $('#hintBtn').classList.toggle('urgent', quiet>26000);
-    if(quiet < 15000 || REDUCED) return;
-    var left = G.items.filter(function(i){ return !i.found && i.el; });
-    if(!left.length) return;
-    var it = left[Math.floor(Math.random()*left.length)];
-    var r = it.el.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    if(r.left<sr.left-20 || r.right>sr.right+20 || r.top<sr.top-20 || r.bottom>sr.bottom+20) return;
-    it.el.classList.remove('glint'); void it.el.offsetWidth; it.el.classList.add('glint');
-    fxAdd({kind:'star',x:r.left+r.width/2,y:r.top+r.height/2,vx:0,vy:-26,grav:0,drag:.4,
-      s:15,c:'#fff3b0',rot:0,vr:2.4,glow:true,life:1});
-  }, 5000);
+  glintTimer = setInterval(gentleHelpTick, 500);
+}
+function quietSeconds(){
+  var q = clockAtFind-G.timeLeft;
+  if(q < 0){ clockAtFind = G.timeLeft; return 0; }  /* bought extra time */
+  return q;
+}
+function gentleHelpTick(){
+  if(!G.playing || G.intro || !$('#game').classList.contains('on')) return;
+  var quiet = quietSeconds();
+  $('#hintBtn').classList.toggle('urgent', quiet>26);
+  if(quiet < GLINT_AFTER) return;
+  /* the free hint: 25 quiet seconds after the last find, then
+     every 20 more until something is found. It never touches
+     coins, the hint pack, score or the star rating. */
+  var due = quietAtFreeHint==null ? FREE_HINT_AFTER
+                                  : quietAtFreeHint+FREE_HINT_AGAIN;
+  if(quiet >= due){
+    if(Object.keys(pointers).length) return;   /* let the finger finish first */
+    quietAtFreeHint = quiet; quietAtGlint = quiet;
+    showFreeHint();
+    return;
+  }
+  if(REDUCED || quiet-quietAtGlint < 6) return;
+  quietAtGlint = quiet;
+  var it = pickHiding(true);
+  if(!it) return;
+  var r = it.el.getBoundingClientRect();
+  it.el.classList.remove('glint'); void it.el.offsetWidth; it.el.classList.add('glint');
+  fxAdd({kind:'star',x:r.left+r.width/2,y:r.top+r.height/2,vx:0,vy:-26,grav:0,drag:.4,
+    s:15,c:'#fff3b0',rot:0,vr:2.4,glow:true,life:1});
+}
+/* a remaining treasure, preferring one already on screen */
+function pickHiding(onScreenOnly){
+  var left = G.items.filter(function(i){ return !i.found && i.el && i.el.isConnected; });
+  if(!left.length) return null;
+  var sr = stage.getBoundingClientRect();
+  var seen = left.filter(function(i){
+    var r = i.el.getBoundingClientRect(), cx = r.left+r.width/2, cy = r.top+r.height/2;
+    return cx>sr.left+72 && cx<sr.right-72 && cy>sr.top+84 && cy<sr.bottom-64;
+  });
+  if(onScreenOnly && !seen.length) return null;
+  var pool = seen.length ? seen : left;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function clearFreeHint(){
+  world.querySelectorAll('.free-hint').forEach(function(e){ e.remove(); });
+  G.items.forEach(function(i){ if(i.el) i.el.classList.remove('free-pulse'); });
+  document.querySelectorAll('.chip.free-hint-chip')
+    .forEach(function(e){ e.classList.remove('free-hint-chip'); });
+}
+function showFreeHint(){
+  var it = pickHiding(false);
+  if(!it) return;
+  clearFreeHint();
+  var sr = stage.getBoundingClientRect(), r = it.el.getBoundingClientRect();
+  var cx = r.left+r.width/2, cy = r.top+r.height/2;
+  /* off screen or hugging an edge under the tools: drift the
+     camera over, gently, at the zoom the player chose — the
+     ring rides along and lands where it can be read */
+  if(cx<=sr.left+72 || cx>=sr.right-72 || cy<=sr.top+84 || cy>=sr.bottom-64)
+    centerOn(it.x, it.y, true);
+  var ring = document.createElement('div'); ring.className = 'free-hint';
+  var sz = Math.max(84, G.worldW*0.125);
+  ring.style.width = sz+'px'; ring.style.height = sz+'px';
+  ring.style.left = it.x+'%'; ring.style.top = it.y+'%';
+  ring.innerHTML = '<div class="fh-ring"></div>'+
+    '<div class="fh-tag">'+ICONS.bulb+'FREE HINT</div>';
+  world.appendChild(ring);
+  if(!REDUCED) it.el.classList.add('free-pulse');
+  var chip = $('#chip'+G.items.indexOf(it));
+  if(chip) chip.classList.add('free-hint-chip');
+  if(S.sfx){ tone(1318,0,.5,'sine',.07); tone(1975,.14,.6,'sine',.05); }
+  haptic(10);
+  /* a few sparkles once the camera has settled — five on a phone */
+  setTimeout(function(){
+    if(!ring.isConnected || REDUCED) return;
+    var b = it.el.getBoundingClientRect();
+    var x = b.left+b.width/2, y = b.top+b.height/2, n = PERF?5:9;
+    for(var k=0;k<n;k++){
+      var a = k/n*Math.PI*2;
+      fxAdd({kind:'star',x:x+Math.cos(a)*34,y:y+Math.sin(a)*34,
+        vx:Math.cos(a)*22,vy:Math.sin(a)*22-30,grav:0,drag:.35,
+        s:11+Math.random()*6,c:k%2?'#fff3b0':'#ffd23f',rot:0,vr:2.2,
+        glow:true,life:1.1,delay:k*.05});
+    }
+  }, 420);
+  setTimeout(function(){
+    ring.remove();
+    it.el.classList.remove('free-pulse');
+    if(chip) chip.classList.remove('free-hint-chip');
+  }, REDUCED?5200:4600);
 }
 
 /* ---------- level entrance: camera push + title banner ---------- */
