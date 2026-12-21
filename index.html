@@ -2491,6 +2491,107 @@ html.perf .lb-banner .rays{animation:none}
   html.has-apk .home-progress{margin-top:4px}
 }
 @media(max-width:380px){.apk-free{display:none}.apk-strip b{font-size:16px}}
+
+/* ---------- install popup: the detective makes the offer ----------
+   One painted hero, three plain benefits and two clear choices.
+   Everything here is static paint: the card reuses the normal
+   modal, so a low-end phone still gets its short entrance, no
+   backdrop blur and nothing animating behind it. */
+.install-modal{padding:0}
+.install-hero{position:relative;height:176px;overflow:hidden;text-align:left;
+  border-bottom:3px solid #c98a20;
+  background:var(--stars),
+    radial-gradient(230px 180px at 82% 58%,rgba(255,205,84,.5),rgba(255,205,84,.08) 58%,transparent 74%),
+    radial-gradient(300px 190px at 4% -12%,rgba(139,92,246,.55),transparent 70%),
+    linear-gradient(135deg,#3a1d82 0,#241354 56%,#150a36 100%)}
+.install-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;
+  background:linear-gradient(180deg,transparent,rgba(13,6,38,.55));pointer-events:none}
+.install-brand{position:absolute;z-index:2;left:20px;top:16px;display:flex;align-items:center;gap:9px;
+  font-family:var(--font-display);font-weight:600;font-size:10px;letter-spacing:.2em;color:var(--brass-hi);
+  white-space:nowrap;text-shadow:0 2px 8px rgba(8,3,30,.9)}
+.install-brand .brand-seal{width:34px;height:34px;font-size:17px;
+  box-shadow:inset 0 0 0 2px rgba(138,77,0,.55),inset 0 -5px 8px rgba(138,77,0,.4),0 7px 16px rgba(8,3,30,.5)}
+.install-logo{position:absolute;z-index:2;left:22px;top:62px;
+  font-family:var(--font-display);font-weight:700;font-size:38px;line-height:.88;letter-spacing:.02em;
+  color:#ffd23f;text-shadow:0 2px 0 #8a4d00,0 5px 0 rgba(88,44,0,.75),0 12px 22px rgba(8,3,30,.65)}
+.install-logo span{display:block;color:#62d7f7;
+  text-shadow:0 2px 0 #0b5f86,0 5px 0 rgba(8,64,96,.75),0 12px 22px rgba(8,3,30,.65)}
+.install-logo small{display:block;margin-top:9px;font-family:var(--font-body);font-weight:900;
+  font-size:8.5px;letter-spacing:.2em;color:#e8dcff;text-shadow:0 2px 7px rgba(8,3,30,.9)}
+.install-duo{position:absolute;z-index:2;right:5px;bottom:-8px;height:196px;width:auto;
+  filter:drop-shadow(0 14px 16px rgba(8,3,30,.55))}
+html.perf .install-duo{filter:none}
+.install-body{padding:19px 22px 6px}
+.install-modal h2{max-width:345px;margin:0 auto;font-size:30px;line-height:1.08;letter-spacing:0}
+.install-modal h2::after{content:none}
+.install-sub{max-width:335px;margin:8px auto 0;font-size:14px;font-weight:800;line-height:1.45;color:#8a6435}
+.install-benefits{list-style:none;margin:16px 0 2px;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left}
+.install-benefits li{display:flex;align-items:center;gap:12px;min-height:58px;padding:7px 13px 7px 8px;
+  border-radius:19px;border:2px solid var(--parch-line);
+  background:linear-gradient(180deg,#fffdf6,#fff0d4);
+  box-shadow:0 4px 0 rgba(180,128,52,.38),inset 0 2px 0 #fff}
+.install-ic{width:46px;height:46px;flex:0 0 auto;display:grid;place-items:center;border-radius:15px;
+  border:2px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.7),inset 0 -8px 12px rgba(0,0,0,.2),0 7px 14px rgba(60,32,0,.25)}
+.install-ic svg{width:38px;height:38px}
+.install-ic.offline{background:linear-gradient(180deg,#5b3a9e,#2a1464)}
+.install-ic.fast{background:linear-gradient(180deg,#ffb03a,#d94e0e)}
+.install-ic.home{background:linear-gradient(180deg,#35b6f2,#0b74b8)}
+.install-benefits b{display:block;font-family:var(--font-display);font-weight:700;font-size:16.5px;
+  line-height:1.1;color:var(--plum-ink)}
+.install-benefits p{margin:2px 0 0;font-size:12.5px;font-weight:800;line-height:1.35;color:#7c5a2e}
+.install-modal>.modal-btns{margin-top:0;padding:14px 20px 20px;gap:10px;
+  background:linear-gradient(180deg,rgba(255,238,208,.35),#ffe7bd 34%);
+  box-shadow:0 -14px 24px rgba(160,105,30,.14)}
+.install-modal>.modal-btns .install-download{min-height:70px;padding:8px 18px;gap:12px;font-size:21px}
+.install-download>svg{width:46px;height:46px}
+.install-download .bt small{color:#7d4a00;opacity:1;text-shadow:0 1px 0 rgba(255,248,210,.85)}
+.install-modal>.modal-btns .install-online{min-height:56px;font-size:18px}
+@media(max-width:380px){
+  .install-hero{height:166px}
+  .install-brand{left:17px}
+  .install-logo{left:19px;font-size:35px}
+  .install-duo{right:0;height:186px}
+  .install-body{padding:17px 18px 5px}
+  .install-modal>.modal-btns{padding:13px 17px 18px}
+}
+@media(max-height:760px){
+  .install-hero{height:138px}
+  .install-brand{top:12px}
+  .install-brand .brand-seal{width:30px;height:30px;font-size:15px}
+  .install-logo{top:50px;font-size:32px}
+  .install-logo small{margin-top:7px}
+  .install-duo{height:156px}
+  .install-body{padding:15px 20px 4px}
+  .install-modal h2{font-size:27px}
+  .install-sub{font-size:13px;margin-top:6px}
+  .install-benefits{margin-top:12px;gap:7px}
+  .install-benefits li{min-height:52px}
+  .install-modal>.modal-btns{padding:12px 18px 16px}
+  .install-modal>.modal-btns .install-download{min-height:64px}
+  .install-modal>.modal-btns .install-online{min-height:52px}
+}
+@media(max-height:640px){
+  .install-hero{height:112px}
+  .install-brand{top:10px}
+  .install-brand .brand-seal{width:27px;height:27px;font-size:14px}
+  .install-logo{top:43px;font-size:27px}
+  .install-logo small{display:none}
+  .install-duo{height:128px}
+  .install-body{padding:12px 18px 2px}
+  .install-modal h2{font-size:24px}
+  .install-sub{font-size:12.5px;margin-top:5px}
+  .install-benefits{margin-top:10px;gap:6px}
+  .install-benefits li{min-height:47px;padding:5px 11px 5px 7px;border-radius:16px}
+  .install-ic{width:40px;height:40px;border-radius:13px}
+  .install-ic svg{width:33px;height:33px}
+  .install-benefits b{font-size:15px}
+  .install-benefits p{font-size:11.5px}
+  .install-modal>.modal-btns{padding:10px 16px 14px;gap:8px}
+  .install-modal>.modal-btns .install-download{min-height:58px;font-size:19px}
+  .install-download>svg{width:40px;height:40px}
+  .install-modal>.modal-btns .install-online{min-height:48px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -3704,7 +3805,10 @@ function openModal(html){
 }
 function closeModal(){ $('#overlay').classList.remove('on'); document.body.classList.remove('modal-open'); }
 $('#overlay').addEventListener('click',function(e){
-  if(e.target===this && !G.pausedByModal) closeModal();
+  if(e.target!==this || G.pausedByModal) return;
+  /* tapping past the install offer counts as "not now", exactly
+     like its Play Online button, so it stays away for 3 days */
+  if(installPopupOpen) dismissInstallPopup('backdrop'); else closeModal();
 });
 function settingsModal(){
   openModal(
@@ -5711,6 +5815,107 @@ var APK_ICON=svg(
   '<path d="M40 11.5h20" stroke="rgba(255,255,255,.55)" stroke-width="3.5" stroke-linecap="round"/>' +
   '<circle cx="50" cy="84.5" r="4.6" fill="url(#mhRGold)" stroke="#b35e00" stroke-width="2"/>' +
   spec(40,14,8,4,-24,.8) + spark4(84,12,8) + spark4(15,26,6,'#b8ecff'));
+
+/* ---------- the install popup ----------
+   A slim strip on home is easy to walk straight past, so someone
+   who arrives through a shared link gets the offer once, properly,
+   just after the splash lifts: put the game on the phone, or carry
+   on online. It only exists on the hosted page — SHOW_APK already
+   rules out the installed app and any file:// copy — and it never
+   interrupts anyone who has moved on from home or opened another
+   card in the meantime. "Not now" is remembered for 3 days. */
+var INSTALL_SNOOZE_KEY='mysteryHuntInstallDismissedAt';
+var INSTALL_SNOOZE_MS=3*24*60*60*1000;
+var installPopupOpen=false, installPopupScheduled=false;
+function installSnoozed(){
+  try{
+    var at=Number(localStorage.getItem(INSTALL_SNOOZE_KEY));
+    var now=Date.now();
+    return at>0 && at<=now && (now-at)<INSTALL_SNOOZE_MS;
+  }catch(e){ return false; }
+}
+function closeInstallPopup(){
+  installPopupOpen=false;
+  var m=$('#modal');
+  m.removeAttribute('role'); m.removeAttribute('aria-modal');
+  m.removeAttribute('aria-labelledby'); m.removeAttribute('aria-describedby');
+  m.removeAttribute('tabindex');
+  closeModal();
+  var play=$('#playBtn');
+  if(play){ try{ play.focus({preventScroll:true}); }catch(e){} }
+}
+function dismissInstallPopup(via){
+  if(!installPopupOpen) return;
+  try{ localStorage.setItem(INSTALL_SNOOZE_KEY,String(Date.now())); }catch(e){}
+  track('install_popup_dismiss',{via:via||'play_online',snooze_days:3});
+  closeInstallPopup();
+}
+function showInstallPopup(){
+  /* SHOW_APK is the online test, the same one the strip uses:
+     http(s) means the hosted page, file:// means the installed
+     app. navigator.onLine is not asked, because phones and
+     in-app browsers report it wrongly often enough to hide the
+     offer from people who are plainly looking at the page. */
+  if(!SHOW_APK || installSnoozed()) return;
+  /* home only, and only while nothing else is on screen */
+  if(!$('#home').classList.contains('on') || $('#overlay').classList.contains('on')) return;
+  var benefits=[
+    ['offline',ICONS.lantern,'Play completely offline','All 100 levels work with no internet at all.'],
+    ['fast',ICONS.flame,'Faster and smoother','The game opens straight from your phone, with no page to load.'],
+    ['home',ICONS.home,'Icon on your home screen','One tap and you are back on the case — no link to find again.']
+  ];
+  openModal(
+    '<div class="install-hero">'+
+      '<div class="install-brand"><span class="brand-seal" aria-hidden="true">M</span><span>MUSHIR STUDIO</span></div>'+
+      '<div class="install-logo" aria-hidden="true">MYSTERY<span>HUNT</span><small>HIDDEN OBJECTS ADVENTURE</small></div>'+
+      detectiveSvg('install-duo')+
+    '</div>'+
+    '<div class="install-body">'+
+      '<h2 id="installTitle">Install Mystery Hunt on your phone</h2>'+
+      '<p class="install-sub" id="installSub">Keep the mansion in your pocket, detective — download the free Android app once and it is yours for good.</p>'+
+      '<ul class="install-benefits">'+benefits.map(function(b){
+        return '<li><span class="install-ic '+b[0]+'">'+b[1]+'</span>'+
+          '<div><b>'+b[2]+'</b><p>'+b[3]+'</p></div></li>';
+      }).join('')+'</ul>'+
+    '</div>'+
+    '<div class="modal-btns">'+
+      '<a class="btn btn-gold install-download" id="installApk" href="'+APK_URL+'" download="mystery-hunt.apk" target="_blank" rel="noopener" aria-label="Download the free Mystery Hunt Android APK from Mushir Studio">'+
+        APK_ICON+'<span class="bt">DOWNLOAD APK<small>FREE ANDROID APP</small></span></a>'+
+      '<button class="btn btn-purple install-online" id="installOnline">'+ICONS.play+'PLAY ONLINE</button>'+
+    '</div>'
+  );
+  installPopupOpen=true;
+  var m=$('#modal');
+  m.classList.add('install-modal');
+  m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+  m.setAttribute('aria-labelledby','installTitle'); m.setAttribute('aria-describedby','installSub');
+  m.tabIndex=-1;
+  $('#installApk').onclick=function(){
+    audio(); SFX.tap(); track('apk_download',{via:'install_popup'});
+    /* the download itself is the browser's job; the offer simply
+       steps aside, and the home strip is still there if they need it */
+    setTimeout(closeInstallPopup,0);
+  };
+  $('#installOnline').onclick=function(){ audio(); SFX.tap(); dismissInstallPopup('play_online'); };
+  track('install_popup_show',{});
+  try{ m.focus({preventScroll:true}); }catch(e){ m.focus(); }
+}
+function scheduleInstallPopup(){
+  if(!SHOW_APK || installPopupScheduled) return;
+  installPopupScheduled=true;
+  /* long enough for the splash to finish fading and home to land,
+     short enough that the offer is part of arriving */
+  setTimeout(showInstallPopup,550);
+}
+document.addEventListener('keydown',function(e){
+  if(!installPopupOpen) return;
+  if(e.key==='Escape'){ e.preventDefault(); dismissInstallPopup('escape'); return; }
+  if(e.key!=='Tab') return;
+  var first=$('#installApk'), last=$('#installOnline');
+  if(!first || !last) return;
+  if(e.shiftKey && document.activeElement!==last){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement!==first){ e.preventDefault(); first.focus(); }
+});
 function shareText(t){
   /* The link travels inside the text, not in a separate url field:
      several share targets (WhatsApp on Android among them) keep
@@ -6997,7 +7202,8 @@ $('#jumpBtn').onclick=function(){ SFX.tap(); scrollToCurrent(); };
   $('#splashTip').textContent=tips[Math.floor(Math.random()*tips.length)];
   var gone=false;
   function dismiss(){ if(gone) return; gone=true; $('#splash').classList.add('gone');
-    setTimeout(function(){ var el=$('#splash'); if(el) el.remove(); },650); }
+    setTimeout(function(){ var el=$('#splash'); if(el) el.remove(); },650);
+    scheduleInstallPopup(); }
   $('#splash').addEventListener('click',dismiss);
   setTimeout(dismiss,1450);
 })();
