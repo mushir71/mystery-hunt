@@ -3597,16 +3597,16 @@ function sceneById(id){ for(var i=0;i<SCENES.length;i++) if(SCENES[i].id===id) r
    all move together, and they keep moving a little inside each
    band too, so level 85 never feels like level 61. */
 var TIERS = [
- {from:1,  to:10,  label:'Easy',   dots:1, color:'#12b866', count:5,  decoys:0, per:36, size:1.16, camo:1,   rot:10, pen:15, miss:0, mult:1,   sneak:-16, note:'big and friendly'},
- {from:11, to:30,  label:'Normal', dots:2, color:'#1a9ad8', count:7,  decoys:4, per:28, size:1.02, camo:.98, rot:18, pen:25, miss:1, mult:1.4, sneak:2,   note:'decoys join the painting'},
- {from:31, to:60,  label:'Hard',   dots:3, color:'#f2761e', count:9,  decoys:6, per:24, size:.91,  camo:.95, rot:27, pen:35, miss:2, mult:1.9, sneak:14,  note:'smaller, sneakier, edges matter'},
- {from:61, to:85,  label:'Expert', dots:4, color:'#e84a1e', count:11, decoys:8, per:21, size:.82,  camo:.92, rot:35, pen:45, miss:2, mult:2.4, sneak:24,  note:'crowded scenes, silhouettes and word lists'},
- {from:86, to:100, label:'Master', dots:5, color:'#8b5cf6', count:12, decoys:9, per:19, size:.74,  camo:.89, rot:43, pen:60, miss:3, mult:3,   sneak:34,  note:'master detective territory'}
+ {from:1,  to:10,  label:'Easy',   dots:1, color:'#12b866', count:5,  decoys:0,  per:30, size:1.20, camo:1,   rot:10, pen:15, miss:0, mult:1,   sneak:-20, note:'big and friendly'},
+ {from:11, to:30,  label:'Normal', dots:2, color:'#1a9ad8', count:7,  decoys:5,  per:22, size:.98,  camo:.96, rot:20, pen:25, miss:1, mult:1.4, sneak:6,   note:'decoys join the painting'},
+ {from:31, to:60,  label:'Hard',   dots:3, color:'#f2761e', count:9,  decoys:8,  per:17, size:.84,  camo:.90, rot:35, pen:40, miss:3, mult:1.9, sneak:24,  note:'smaller, sneakier, edges matter'},
+ {from:61, to:85,  label:'Expert', dots:4, color:'#e84a1e', count:11, decoys:11, per:14, size:.72,  camo:.84, rot:46, pen:55, miss:4, mult:2.4, sneak:42,  note:'crowded scenes, silhouettes and word lists'},
+ {from:86, to:100, label:'Master', dots:5, color:'#8b5cf6', count:13, decoys:14, per:11, size:.62,  camo:.78, rot:56, pen:75, miss:5, mult:3,   sneak:62,  note:'tiny, camouflaged, master detective territory'}
 ];
 function tierOf(n){ for(var i=0;i<TIERS.length;i++) if(n<=TIERS[i].to) return TIERS[i]; return TIERS[4]; }
 function countFor(n){
-  if(n>=98) return 14;          /* the last three hunts are the biggest */
-  if(n>=93) return 13;
+  if(n>=98) return 15;          /* the last three hunts are the biggest */
+  if(n>=93) return 14;
   return tierOf(n).count;
 }
 function maxCoins(def){
@@ -3952,15 +3952,15 @@ function buildHunt(def){
     return (b.sn*w*.55+b.score*.5)-(a.sn*w*.55+a.score*.5);
   });
   var dots=def.dots||2;
-  var sMin=.99-dots*.035;
+  var sMin=.94-dots*.065;
   function make(o,c,decoy){
     return {obj:o, decoy:!!decoy,
       x:Math.min(96.5,Math.max(3.5,c.p[0]+(rnd()*3-1.5))),
       y:Math.min(95,Math.max(9,c.p[1]+(rnd()*3-1.5))),
       rot:(rnd()*2-1)*(def.rotMax||18),
       flip:((def.rotMax||18)>=26 && rnd()<.35) ? -1 : 1,
-      scale:sMin+rnd()*(1.12-sMin),
-      camo:Math.max(.8,(def.camo==null?1:def.camo)-rnd()*.035),
+      scale:sMin+rnd()*(1.02-sMin),
+      camo:Math.max(.66,(def.camo==null?1:def.camo)-rnd()*.06),
       found:false};
   }
   var targets=objs.targets.map(function(o,i){ return make(o,picked[i],false); });
